@@ -20,7 +20,7 @@ section{padding:90px 0}.intro{display:grid;grid-template-columns:.7fr 1.3fr;gap:
 .about{display:grid;grid-template-columns:.8fr 1.2fr;gap:75px;align-items:center}.about-box{background:var(--green);color:#f7f4ec;padding:38px}.about-box .serif{font-size:2rem;line-height:1.2}.about-box p{font-size:.85rem;color:#c8d0ca}.about-copy h2{font:clamp(2.2rem,4vw,3.5rem)/1.1 "Playfair Display",Georgia,serif;color:var(--green);margin:12px 0 20px}.about-copy p{color:var(--muted);font-size:.92rem}
 .contact{background:#eae7de}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:center}.contact h2{font:clamp(2.5rem,4.5vw,4.1rem)/1.05 "Playfair Display",Georgia,serif;color:var(--green);margin:14px 0 20px}.contact-copy p{color:var(--muted);max-width:430px}.wa-box{background:var(--white);padding:34px;border-top:3px solid var(--green);display:grid;gap:16px}.wa-box h3{font:1.6rem/1.2 "Playfair Display",Georgia,serif;color:var(--green);margin:0}.wa-box p{color:var(--muted);font-size:.9rem;margin:0}
 footer{background:#182a23;color:#dce2dc;padding:32px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.foot .brand{color:#f4f1e9}.foot p{font-size:.75rem;color:#bfc9c1;margin:0}.foot-link{background:none;border:none;padding:0;font:inherit;color:#dce2dc;text-decoration:underline;text-underline-offset:3px;cursor:pointer}.foot-link:hover{color:#fff}
-dialog{border:none;padding:0;background:var(--white);max-width:620px;width:calc(100% - 32px);border-top:4px solid var(--green);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.3)}dialog::backdrop{background:rgba(24,42,35,.65)}.modal-box{padding:34px;position:relative;max-height:85vh;overflow-y:auto}.modal-box h3{font:1.7rem/1.2 "Playfair Display",Georgia,serif;color:var(--green);margin:0 0 14px}.modal-box h4{font-size:.9rem;color:var(--green);margin:18px 0 6px}.modal-box p{font-size:.84rem;color:var(--muted);margin:0 0 10px}.modal-close{position:absolute;top:18px;right:20px;background:none;border:none;font-size:1.5rem;color:var(--green);cursor:pointer;line-height:1}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:rgba(24,42,35,.65);align-items:center;justify-content:center;padding:20px}.modal.open{display:flex}.modal-box{background:var(--white);max-width:620px;width:100%;max-height:85vh;overflow-y:auto;padding:34px;border-top:4px solid var(--green);position:relative;color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.3)}.modal-box h3{font:1.7rem/1.2 "Playfair Display",Georgia,serif;color:var(--green);margin:0 0 14px}.modal-box h4{font-size:.9rem;color:var(--green);margin:18px 0 6px}.modal-box p{font-size:.84rem;color:var(--muted);margin:0 0 10px}.modal-close{position:absolute;top:18px;right:20px;background:none;border:none;font-size:1.5rem;color:var(--green);cursor:pointer;line-height:1}
 @media(max-width:800px){.links{display:none}.hero-grid,.intro,.how,.about,.contact-grid{grid-template-columns:1fr;gap:35px}.hero-grid{padding:55px 0}.hero-img{height:340px}.cards{grid-template-columns:1fr}.format-grid{grid-template-columns:1fr}section{padding:70px 0}}
 @media(max-width:520px){.wrap{width:calc(100% - 34px)}header{height:70px}.brand{font-size:1.8rem}.cta{font-size:.72rem;padding:10px 12px}.hero h1{font-size:3.05rem}.hero-img{height:290px}.card{padding:26px 22px}.card ul{grid-template-columns:1fr}.wa-box{padding:24px 20px}.foot{align-items:flex-start;flex-direction:column}}
 </style>
@@ -48,11 +48,11 @@ dialog{border:none;padding:0;background:var(--white);max-width:620px;width:calc(
 
 <section class="contact" id="contacto"><div class="wrap contact-grid"><div class="contact-copy"><div class="eyebrow">Contacto</div><h2>Cuéntame qué necesitas delegar.</h2><p>Si el correo se acumula, la agenda no da tregua o las tareas administrativas te quitan demasiado tiempo, podemos encontrar una forma de apoyo que encaje contigo.</p><p><strong>STEPo · Secretaría profesional y apoyo administrativo</strong><br><a href="https://wa.me/34630784522?text=Hola%20STEPo%2C%20me%20gustar%C3%ADa%20ampliar%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer">WhatsApp: +34 630 784 522</a><br><a href="mailto:romerorebekahh@gmail.com">romerorebekahh@gmail.com</a></p></div><div class="wa-box"><h3>Consulta directa por WhatsApp</h3><p>Se abrirá WhatsApp en una nueva pestaña con un mensaje listo para iniciar la conversación y ampliar información sin compromiso.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px"><a class="btn" href="https://wa.me/34630784522?text=Hola%20STEPo%2C%20me%20gustar%C3%ADa%20ampliar%20informaci%C3%B3n." target="_blank" rel="noopener noreferrer">Abrir WhatsApp</a><a class="btn outline" href="mailto:romerorebekahh@gmail.com">Escribir por correo</a></div></div></div></section>
 </main>
-<footer><div class="wrap foot"><a class="brand" href="#top">stepo<small>SECRETARÍA &amp; BUSINESS SUPPORT</small></a><p>Servicios profesionales de secretaría y apoyo administrativo por horas. · <button type="button" class="foot-link" onclick="document.getElementById('privacy-dialog').showModal()">Política de privacidad</button> · <button type="button" class="foot-link" onclick="document.getElementById('cookies-dialog').showModal()">Política de cookies</button></p></div></footer>
+<footer><div class="wrap foot"><a class="brand" href="#top">stepo<small>SECRETARÍA &amp; BUSINESS SUPPORT</small></a><p>Servicios profesionales de secretaría y apoyo administrativo por horas. · <button type="button" class="foot-link" id="open-privacy">Política de privacidad</button> · <button type="button" class="foot-link" id="open-cookies">Política de cookies</button></p></div></footer>
 
-<dialog id="privacy-dialog" onclick="if(event.target===this)this.close()">
+<div class="modal" id="privacy-modal">
   <div class="modal-box">
-    <button type="button" class="modal-close" aria-label="Cerrar" onclick="document.getElementById('privacy-dialog').close()">&times;</button>
+    <button type="button" class="modal-close" id="close-privacy" aria-label="Cerrar">&times;</button>
     <h3>Política de privacidad</h3>
     <p>De conformidad con el Reglamento (UE) 2016/679 (RGPD), la Ley Orgánica 3/2018 (LOPDGDD) y la Ley 34/2002 (LSSI-CE), se informa sobre la titularidad de este sitio web y el tratamiento de los datos personales facilitados a través de sus canales de contacto.</p>
     <h4>1. Responsable del tratamiento y titularidad</h4>
@@ -64,11 +64,11 @@ dialog{border:none;padding:0;background:var(--white);max-width:620px;width:calc(
     <h4>4. Derechos</h4>
     <p>Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad enviando una solicitud a <strong>romerorebekahh@gmail.com</strong>, así como presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
   </div>
-</dialog>
+</div>
 
-<dialog id="cookies-dialog" onclick="if(event.target===this)this.close()">
+<div class="modal" id="cookies-modal">
   <div class="modal-box">
-    <button type="button" class="modal-close" aria-label="Cerrar" onclick="document.getElementById('cookies-dialog').close()">&times;</button>
+    <button type="button" class="modal-close" id="close-cookies" aria-label="Cerrar">&times;</button>
     <h3>Política de cookies</h3>
     <p>En cumplimiento con lo dispuesto en el artículo 22.2 de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa sobre la política de recogida y tratamiento de cookies de este sitio web.</p>
     <h4>1. Uso de cookies en esta web</h4>
@@ -78,5 +78,18 @@ dialog{border:none;padding:0;background:var(--white);max-width:620px;width:calc(
     <h4>3. Configuración en el navegador</h4>
     <p>Puede permitir, bloquear o eliminar las cookies instaladas en su equipo mediante la configuración de las opciones del navegador instalado en su ordenador o dispositivo móvil (Chrome, Safari, Firefox, Edge).</p>
   </div>
-</dialog>
+</div>
+
+<script>
+(function(){
+  const pModal = document.getElementById('privacy-modal');
+  const cModal = document.getElementById('cookies-modal');
+  document.getElementById('open-privacy').addEventListener('click', () => pModal.classList.add('open'));
+  document.getElementById('open-cookies').addEventListener('click', () => cModal.classList.add('open'));
+  document.getElementById('close-privacy').addEventListener('click', () => pModal.classList.remove('open'));
+  document.getElementById('close-cookies').addEventListener('click', () => cModal.classList.remove('open'));
+  pModal.addEventListener('click', e => { if (e.target === pModal) pModal.classList.remove('open'); });
+  cModal.addEventListener('click', e => { if (e.target === cModal) cModal.classList.remove('open'); });
+})();
+</script>
 </body></html>
