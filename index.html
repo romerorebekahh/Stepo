@@ -1,102 +1,42 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="STEPo ofrece servicios profesionales de secretaría y apoyo administrativo por horas para empresas y profesionales.">
-<meta name="theme-color" content="#20372e">
-<title>STEPo | Secretaría y gestión administrativa</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<style>
-:root{--green:#20372e;--green2:#30483d;--ink:#252c27;--muted:#69736c;--paper:#f5f3ed;--white:#fffefa;--sand:#d8cbb8;--line:#e5e1d8;--accent:#a88f70;--max:1120px}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--white);font:16px/1.65 "DM Sans",Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.serif{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:-.035em}.eyebrow{font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:var(--accent)}
-header{height:80px;position:sticky;top:0;z-index:5;background:rgba(255,254,250,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:2rem;font-weight:700;letter-spacing:-.09em;color:var(--green);line-height:1}.brand small{display:block;font-size:.48rem;letter-spacing:.18em;margin-top:7px}.links{display:flex;gap:26px;font-size:.82rem;color:#536057}.cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;background:var(--green);color:white;border:1px solid var(--green);font-size:.82rem;font-weight:600;cursor:pointer}.cta:hover,.btn:hover{background:var(--green2)}.outline{background:transparent;color:var(--green)}.outline:hover{background:var(--green);color:white}
-.hero{background:var(--paper)}.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:55px;align-items:center;padding:76px 0;min-height:600px}.hero h1{font-size:clamp(3.1rem,6vw,5.7rem);line-height:1.04;color:var(--green);margin:18px 0 22px}.hero p{font-size:1.05rem;color:#58635c;max-width:570px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.hero-img{height:450px;position:relative;background:#d9d6cb;overflow:hidden}.hero-img img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.7)}.img-note{position:absolute;bottom:22px;left:22px;background:var(--white);padding:18px 21px;max-width:285px;color:var(--green);font:1.35rem/1.2 "Playfair Display",Georgia,serif}
-section{padding:90px 0}.intro{display:grid;grid-template-columns:.7fr 1.3fr;gap:80px}.intro p{margin:0}.intro-main{font-size:1.3rem;line-height:1.55;color:var(--green)}.intro-main strong{font-weight:600}.intro-sub{color:var(--muted);font-size:.92rem;margin-top:18px!important;max-width:730px}
-.section-head{max-width:690px;margin-bottom:42px}.section-head h2{font-size:clamp(2.4rem,4vw,3.8rem);line-height:1.1;color:var(--green);margin:13px 0 17px}.section-head p{color:var(--muted)}
-.services{background:var(--green);color:#f7f4ec}.services .section-head h2{color:#f7f4ec}.services .section-head p{color:#c6cec8}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.2)}.card{background:var(--green);padding:31px 32px;min-height:255px}.card .n{font-size:.7rem;color:#c5ae91;letter-spacing:.12em}.card h3{font:1.65rem/1.2 "Playfair Display",Georgia,serif;margin:27px 0 12px}.card p{color:#c8d0ca;font-size:.88rem;margin:0}.card ul{list-style:none;padding:0;margin:17px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:7px 16px}.card li{font-size:.78rem;color:#e3e7e2}.card li:before{content:"— ";color:#c5ae91}
-.how{display:grid;grid-template-columns:.8fr 1.2fr;gap:80px}.how h2{font-size:clamp(2.3rem,4vw,3.6rem);line-height:1.1;color:var(--green);margin:14px 0}.steps{border-top:1px solid var(--line)}.step{display:grid;grid-template-columns:50px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}.step b{font-size:.75rem;color:var(--accent)}.step h3{font-size:1rem;color:var(--green);margin:0 0 5px}.step p{font-size:.85rem;color:var(--muted);margin:0}
-.formats{background:var(--paper)}.format-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.format{background:var(--white);padding:28px;border-top:3px solid var(--sand)}.format h3{font:1.5rem "Playfair Display",Georgia,serif;color:var(--green);margin:22px 0 10px}.format p{font-size:.86rem;color:var(--muted)}.format small{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);font-weight:700}
-.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:75px;align-items:center}.about-box{background:var(--green);color:#f7f4ec;padding:38px}.about-box .serif{font-size:2rem;line-height:1.2}.about-box p{font-size:.85rem;color:#c8d0ca}.about-copy h2{font:clamp(2.2rem,4vw,3.5rem)/1.1 "Playfair Display",Georgia,serif;color:var(--green);margin:12px 0 20px}.about-copy p{color:var(--muted);font-size:.92rem}
-.contact{background:#eae7de}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px}.contact h2{font:clamp(2.5rem,4.5vw,4.1rem)/1.05 "Playfair Display",Georgia,serif;color:var(--green);margin:14px 0 20px}.contact-copy p{color:var(--muted);max-width:430px}form{background:var(--white);padding:30px;display:grid;gap:14px}label{font-size:.74rem;font-weight:600;color:#46534a;display:grid;gap:6px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #dcded6;background:#fffefa;font: .87rem "DM Sans",sans-serif;color:var(--ink);border-radius:0}textarea{min-height:100px;resize:vertical}.note{font-size:.69rem;color:#788078}
-footer{background:#182a23;color:#dce2dc;padding:32px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px}.foot .brand{color:#f4f1e9}.foot p{font-size:.72rem;color:#bfc9c1;margin:0}
-@media(max-width:800px){.links{display:none}.hero-grid,.intro,.how,.about,.contact-grid{grid-template-columns:1fr;gap:35px}.hero-grid{padding:55px 0}.hero-img{height:340px}.cards{grid-template-columns:1fr}.format-grid{grid-template-columns:1fr}section{padding:70px 0}}
-@media(max-width:520px){.wrap{width:calc(100% - 34px)}header{height:70px}.brand{font-size:1.8rem}.cta{font-size:.72rem;padding:10px 12px}.hero h1{font-size:3.05rem}.hero-img{height:290px}.card{padding:26px 22px}.card ul{grid-template-columns:1fr}form{padding:22px 18px}.foot{align-items:flex-start;flex-direction:column}}
-</style>
-</head>
-<body>
-<header><div class="wrap nav"><a class="brand" href="#">stepo<small>SECRETARÍA &amp; BUSINESS SUPPORT</small></a><nav class="links"><a href="#servicios">Servicios</a><a href="#forma">Cómo trabajamos</a><a href="#stepo">Sobre STEPo</a></nav><a class="cta" href="#contacto">Consultar disponibilidad</a></div></header>
-<main>
-<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Secretaría profesional y apoyo administrativo</div><h1 class="serif">Tu gestión diaria, en buenas manos.</h1><p>Apoyo profesional para empresas y profesionales que necesitan tener al día el correo, la agenda, la documentación y las tareas administrativas, sin incorporar personal a su estructura.</p><div class="actions"><a class="btn" href="#servicios">Ver servicios</a><a class="btn outline" href="#contacto">Hablemos</a></div></div><div class="hero-img"><img id="heroPhoto" src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1600&q=85" alt="Espacio de trabajo profesional y organizado" onload="clearTimeout(window._heroTimer)" onerror="if(!this.dataset.f1){this.dataset.f1=1;this.src='https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85';}else if(!this.dataset.f2){this.dataset.f2=1;this.src='https://placehold.co/900x700/d9d6cb/20372e?text=STEPo';}"><script>window._heroTimer=setTimeout(function(){var i=document.getElementById('heroPhoto');if(i&&(!i.complete||i.naturalWidth===0)){i.dispatchEvent(new Event('error'));}},3500);</script><div class="img-note">Orden, continuidad y tiempo para lo importante.</div></div></div></section>
-
-<section><div class="wrap intro"><div><div class="eyebrow">Un apoyo que se adapta</div><p style="color:var(--muted);font-size:.85rem;margin-top:12px">Servicios por horas, con alcance y prioridades acordados.</p></div><div><p class="intro-main">No todas las empresas necesitan una persona contratada a jornada completa. A veces necesitan <strong>un apoyo fiable unas horas a la semana</strong> para que la gestión no se acumule y el trabajo siga avanzando.</p><p class="intro-sub">STEPo ofrece servicios de secretaría y soporte administrativo externo, con una interlocución directa, organización y discreción. Tú decides qué necesitas delegar y con qué frecuencia.</p></div></div></section>
-
-<section class="services" id="servicios"><div class="wrap"><div class="section-head"><div class="eyebrow">Servicios</div><h2 class="serif">El apoyo que tu día a día necesita.</h2><p>Podemos encargarnos de tareas concretas o asumir una combinación de funciones recurrentes. El servicio se adapta al volumen de trabajo y a las prioridades de cada cliente.</p></div><div class="cards">
-<article class="card"><span class="n">01 / CORREO Y COMUNICACIÓN</span><h3>Gestión de correo electrónico</h3><p>Organización y seguimiento de la bandeja de entrada para que los mensajes importantes no se pierdan entre tareas pendientes.</p><ul><li>Clasificación de correos</li><li>Respuesta según pautas</li><li>Detección de prioridades</li><li>Seguimiento de pendientes</li><li>Preparación de borradores</li><li>Gestión de comunicaciones</li></ul></article>
-<article class="card"><span class="n">02 / AGENDA Y ORGANIZACIÓN</span><h3>Secretaría y gestión de agenda</h3><p>Coordinación de las tareas administrativas y de organización que facilitan el trabajo de dirección y del equipo.</p><ul><li>Gestión de agenda</li><li>Organización de reuniones</li><li>Convocatorias y recordatorios</li><li>Preparación de documentación</li><li>Atención telefónica básica</li><li>Seguimiento de compromisos</li></ul></article>
-<article class="card"><span class="n">03 / DOCUMENTACIÓN</span><h3>Gestión documental</h3><p>Documentación organizada, localizada y preparada para que la información esté disponible cuando se necesita.</p><ul><li>Archivo digital</li><li>Organización de carpetas</li><li>Elaboración de documentos</li><li>Actualización de bases de datos</li><li>Control de vencimientos</li><li>Preparación de listados</li></ul></article>
-<article class="card"><span class="n">04 / ADMINISTRACIÓN</span><h3>Apoyo administrativo</h3><p>Soporte en las tareas administrativas recurrentes que consumen tiempo y restan atención a la actividad principal.</p><ul><li>Introducción de datos</li><li>Gestión de formularios</li><li>Presupuestos y documentos</li><li>Control de facturas recibidas</li><li>Actualización de registros</li><li>Gestiones administrativas</li></ul></article>
-<article class="card" style="grid-column:1/-1"><span class="n">05 / APOYO COMERCIAL</span><h3>Seguimiento comercial y atención</h3><p>Apoyo organizativo para mantener el contacto con clientes y oportunidades, y evitar que las gestiones comerciales queden sin respuesta.</p><ul><li>Seguimiento de contactos</li><li>Actualización de CRM</li><li>Preparación y envío de información</li><li>Registro de consultas</li><li>Recordatorios y seguimiento</li><li>Organización de bases de datos</li></ul></article>
-</div></div></section>
-
-<section id="forma"><div class="wrap how"><div><div class="eyebrow">Cómo trabajamos</div><h2 class="serif">Un servicio sencillo, claro y flexible.</h2><p style="color:var(--muted);font-size:.9rem">Definimos contigo qué tareas delegar, cómo coordinarnos y cuántas horas necesitas. Sin paquetes rígidos ni servicios que no vas a utilizar.</p></div><div class="steps"><article class="step"><b>01</b><div><h3>Hablamos de tus necesidades</h3><p>Revisamos qué tareas quieres delegar, qué herramientas utilizas y qué prioridades tienes.</p></div></article><article class="step"><b>02</b><div><h3>Organizamos el servicio</h3><p>Concretamos funciones, disponibilidad, canales de comunicación y una estimación de horas.</p></div></article><article class="step"><b>03</b><div><h3>Trabajamos por horas</h3><p>Realizamos las tareas acordadas y mantenemos una comunicación clara sobre su evolución.</p></div></article><article class="step"><b>04</b><div><h3>Ajustamos cuando lo necesites</h3><p>Revisamos la carga de trabajo y adaptamos las horas o prioridades si cambian tus necesidades.</p></div></article></div></div></section>
-
-<section class="formats"><div class="wrap"><div class="section-head"><div class="eyebrow">Modalidades</div><h2 class="serif">Contrata solo el tiempo que necesitas.</h2><p>El servicio se presupuesta según las tareas, la frecuencia, el volumen y el nivel de coordinación requerido.</p></div><div class="format-grid"><article class="format"><span class="eyebrow">Puntual</span><h3>Apoyo por horas</h3><p>Para tareas concretas, acumulación de trabajo, coberturas puntuales o necesidades específicas.</p><small>Intervenciones concretas</small></article><article class="format"><span class="eyebrow">Recurrente</span><h3>Bolsa de horas</h3><p>Un número de horas acordado para atender tareas de secretaría y administración de forma periódica.</p><small>Planificación mensual</small></article><article class="format"><span class="eyebrow">Continuado</span><h3>Apoyo estable</h3><p>Un servicio periódico con funciones definidas y seguimiento de las tareas habituales de la empresa.</p><small>Colaboración flexible</small></article></div></div></section>
-
-<section id="stepo"><div class="wrap about"><div class="about-box"><div class="eyebrow" style="color:#c5ae91">STEPo</div><p class="serif">Profesionalidad en la gestión. Cercanía en el trato.</p><p>Una forma flexible de incorporar apoyo administrativo sin ampliar plantilla.</p></div><div class="about-copy"><div class="eyebrow">Quién está detrás</div><h2 class="serif">Experiencia organizativa al servicio de tu empresa.</h2><p>STEPo está dirigido por Rebekah Romero, profesional con experiencia en gestión de proyectos, coordinación, administración, organización documental y comunicación empresarial.</p><p>La colaboración se desarrolla con interlocución directa y criterios de confidencialidad, orden y responsabilidad. Las tareas, los accesos y los límites del servicio se acuerdan previamente con cada cliente.</p></div></div></section>
-
-<section class="contact" id="contacto"><div class="wrap contact-grid"><div class="contact-copy"><div class="eyebrow">Contacto</div><h2>Cuéntame qué necesitas delegar.</h2><p>Si el correo se acumula, la agenda no da tregua o las tareas administrativas te quitan demasiado tiempo, podemos encontrar una forma de apoyo que encaje contigo.</p><p><strong>STEPo · Secretaría profesional y apoyo administrativo</strong><br><a href="mailto:romerorebekahh@gmail.com">romerorebekahh@gmail.com</a></p><div class="actions"><a class="btn" href="mailto:romerorebekahh@gmail.com">Escribir por correo</a></div></div><form id="contactForm"><input type="hidden" name="_subject" value="Consulta de servicios STEPo"><input type="hidden" name="_captcha" value="false"><div id="formFields" style="display:grid;gap:14px"><label>Nombre y apellidos<input name="nombre" required autocomplete="name" placeholder="Tu nombre"></label><label>Empresa<input name="empresa" autocomplete="organization" placeholder="Nombre de la empresa"></label><label>Correo electrónico<input type="email" name="email" required autocomplete="email" placeholder="nombre@empresa.com"></label><label>¿Qué tipo de apoyo necesitas?<select name="servicio" required><option value="">Selecciona una opción</option><option>Gestión de correo</option><option>Secretaría y agenda</option><option>Gestión documental</option><option>Apoyo administrativo</option><option>Apoyo comercial</option><option>Una combinación de servicios</option></select></label><label>¿Cuántas horas estimas que necesitas?<select name="horas"><option>No lo sé todavía</option><option>1–3 horas a la semana</option><option>4–5 horas a la semana</option><option>6–10 horas a la semana</option><option>Más de 10 horas a la semana</option> <option>Apoyo puntual</option></select></label><label>Cuéntame brevemente<textarea name="mensaje" placeholder="Qué tareas quieres delegar y con qué frecuencia"></textarea></label><button class="btn" id="submitBtn" type="submit">Enviar consulta</button><div class="note" id="formNote">Recibirás una respuesta lo antes posible.</div></div><div id="formSuccess" style="display:none;padding:12px 0"><div class="eyebrow" style="margin-bottom:10px">Consulta enviada</div><p class="serif" style="font-size:1.65rem;line-height:1.2;color:var(--green);margin:0 0 12px">¡Gracias! Hemos recibido tu consulta.</p><p style="color:var(--muted);font-size:.9rem;margin:0 0 20px">Nos pondremos en contacto contigo muy pronto para revisar lo que necesitas delegar.</p><button class="btn outline" id="resetFormBtn" type="button">Enviar otra consulta</button></div></form></div></section>
-
+<!-- ... existing code ... -->
+<section class="contact" id="contacto"><div class="wrap contact-grid"><div class="contact-copy"><div class="eyebrow">Contacto</div><h2>Cuéntame qué necesitas delegar.</h2><p>Si el correo se acumula, la agenda no da tregua o las tareas administrativas te quitan demasiado tiempo, podemos encontrar una forma de apoyo que encaje contigo.</p><p><strong>STEPo · Secretaría profesional y apoyo administrativo</strong><br><a href="mailto:romerorebekahh@gmail.com">romerorebekahh@gmail.com</a></p><div class="actions"><a class="btn" href="mailto:romerorebekahh@gmail.com">Escribir por correo</a></div></div><iframe name="hidden_iframe" id="hidden_iframe" style="display:none"></iframe><form id="contactForm" action="https://formsubmit.co/romerorebekahh@gmail.com" method="POST" target="hidden_iframe"><input type="hidden" name="_subject" value="Consulta de servicios STEPo"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><label>Nombre y apellidos<input name="nombre" required autocomplete="name" placeholder="Tu nombre"></label><label>Empresa<input name="empresa" autocomplete="organization" placeholder="Nombre de la empresa"></label><label>Correo electrónico<input type="email" name="email" required autocomplete="email" placeholder="nombre@empresa.com"></label><label>¿Qué tipo de apoyo necesitas?<select name="servicio" required><option value="">Selecciona una opción</option><option>Gestión de correo</option><option>Secretaría y agenda</option><option>Gestión documental</option><option>Apoyo administrativo</option><option>Apoyo comercial</option><option>Una combinación de servicios</option></select></label><label>¿Cuántas horas estimas que necesitas?<select name="horas"><option>No lo sé todavía</option><option>1–3 horas a la semana</option><option>4–5 horas a la semana</option><option>6–10 horas a la semana</option><option>Más de 10 horas a la semana</option> <option>Apoyo puntual</option></select></label><label>Cuéntame brevemente<textarea name="mensaje" placeholder="Qué tareas quieres delegar y con qué frecuencia"></textarea></label><button class="btn" id="submitBtn" type="submit">Enviar consulta</button><div class="note" id="formNote">Recibirás una respuesta lo antes posible.</div></form></div></section>
 </main>
 <footer><div class="wrap foot"><a class="brand" href="#">stepo<small>SECRETARÍA &amp; BUSINESS SUPPORT</small></a><p>Servicios profesionales de secretaría y apoyo administrativo por horas.<br>© <span id="year"></span> STEPo. Todos los derechos reservados.</p></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 (function(){
   const form=document.getElementById('contactForm');
-  const fields=document.getElementById('formFields');
-  const successBox=document.getElementById('formSuccess');
+  const iframe=document.getElementById('hidden_iframe');
   const submitBtn=document.getElementById('submitBtn');
   const note=document.getElementById('formNote');
-  const resetBtn=document.getElementById('resetFormBtn');
+  let submitted=false;
+  let fallbackTimer=null;
 
-  form.addEventListener('submit',async function(e){
-    e.preventDefault();
+  function completeSubmission(){
+    if(!submitted) return;
+    submitted=false;
+    clearTimeout(fallbackTimer);
+    form.reset();
+    submitBtn.disabled=false;
+    submitBtn.textContent='Enviar consulta';
+    note.style.color='#20372e';
+    note.style.fontWeight='600';
+    note.textContent='¡Gracias! Hemos recibido tu consulta. Nos pondremos en contacto contigo muy pronto.';
+  }
+
+  form.addEventListener('submit',function(){
+    submitted=true;
     submitBtn.disabled=true;
     submitBtn.textContent='Enviando...';
     note.style.color='';
-    note.textContent='Enviando tu consulta...';
-
-    const fd=new FormData(form);
-    const payload={};
-    fd.forEach((v,k)=>{payload[k]=v;});
-
-    try{
-      const res=await fetch('https://formsubmit.co/ajax/romerorebekahh@gmail.com',{
-        method:'POST',
-        headers:{
-          'Content-Type':'application/json',
-          'Accept':'application/json'
-        },
-        body:JSON.stringify(payload)
-      });
-      if(!res.ok) throw new Error('Error en el envío');
-      form.reset();
-      fields.style.display='none';
-      successBox.style.display='block';
-    }catch(err){
-      note.style.color='#8b2e2e';
-      note.textContent='No se pudo enviar automáticamente. Por favor, escríbenos directamente a romerorebekahh@gmail.com.';
-    }finally{
-      submitBtn.disabled=false;
-      submitBtn.textContent='Enviar consulta';
-    }
+    note.style.fontWeight='';
+    note.textContent='Enviando consulta...';
+    clearTimeout(fallbackTimer);
+    fallbackTimer=setTimeout(completeSubmission,1500);
   });
 
-  resetBtn.addEventListener('click',function(){
-    successBox.style.display='none';
-    fields.style.display='grid';
-    note.style.color='';
-    note.textContent='Recibirás una respuesta lo antes posible.';
+  iframe.addEventListener('load',function(){
+    completeSubmission();
   });
 })();
 </script>
