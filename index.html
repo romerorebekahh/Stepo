@@ -1,181 +1,851 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Checklist de cierre mensual — stepo</title>
+  <title>stepo — Control documental y cuadros de mando con criterio humano</title>
+  <meta name="description" content="STEPo: control documental, cuadros de mando a medida e inteligencia operativa con revisión humana. Visibilidad real sobre cobros, vencimientos y expedientes." />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
       --bg: #f6f5f0;
       --surface: #ffffff;
       --ink-green: #1d352e;
+      --ink-green-dark: #142621;
       --earth: #9b7a54;
+      --earth-soft: #f5efe8;
       --text: #222b28;
       --muted: #5a6561;
       --line: #e2dfd7;
       --soft-green: #edf2ef;
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
-    .wrap {
-      max-width: 780px;
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 0 24px;
     }
-    .top {
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 24px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
     }
+
     .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       font-weight: 700;
-      font-size: 1.25rem;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
       color: var(--ink-green);
-      text-decoration: none;
     }
-    .dot {
-      width: 11px;
-      height: 11px;
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
       border-radius: 999px;
-      background: var(--earth);
+      background-color: var(--earth);
+      display: inline-block;
+      flex-shrink: 0;
     }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--ink-green); }
+
     .btn {
       display: inline-flex;
       align-items: center;
-      padding: 10px 16px;
+      justify-content: center;
+      padding: 12px 20px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.9rem;
-      border: 1px solid var(--line);
-      background: var(--surface);
-      color: var(--ink-green);
-      text-decoration: none;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
       cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
     }
+
     .btn-primary {
-      background: var(--ink-green);
-      color: #fff;
-      border-color: var(--ink-green);
+      background-color: var(--ink-green);
+      color: #ffffff;
     }
-    .card {
-      background: var(--surface);
+
+    .btn-primary:hover { background-color: var(--ink-green-dark); }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink-green);
+      border-color: var(--line);
+    }
+
+    .btn-secondary:hover { background-color: var(--soft-green); }
+
+    .hero { padding: 56px 0 48px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--soft-green);
+      color: var(--ink-green);
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+      border: 1px solid #d7e2dc;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink-green);
+    }
+
+    .hero p {
+      margin: 0 0 28px;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 32px;
+      background-color: var(--earth-soft);
+      box-shadow: 0 12px 30px rgba(29, 53, 46, 0.06);
     }
-    .tag {
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--ink-green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    section { padding: 64px 0; }
+
+    .section-alt {
+      background-color: #fbfaf7;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-tag {
+      display: inline-block;
       font-size: 0.78rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--earth);
+      margin-bottom: 8px;
     }
-    h1 {
-      margin: 6px 0 10px;
-      font-size: clamp(1.6rem, 3.2vw, 2.2rem);
-      color: var(--ink-green);
-      letter-spacing: -0.02em;
-    }
-    .lead {
-      margin: 0 0 24px;
-      color: var(--muted);
-    }
+
     h2 {
-      margin: 24px 0 10px;
-      font-size: 1.05rem;
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 2.8vw, 2rem);
+      letter-spacing: -0.02em;
       color: var(--ink-green);
-      border-bottom: 1px solid var(--line);
-      padding-bottom: 6px;
     }
-    .item {
+
+    .section-lead {
+      margin: 0 0 32px;
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: 1.02rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px;
       display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 8px 0;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--ink-green);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
       font-size: 0.96rem;
     }
-    .item input {
-      margin-top: 4px;
-      width: 17px;
-      height: 17px;
-      accent-color: var(--ink-green);
-      cursor: pointer;
+
+    .badge-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: var(--soft-green);
+      color: var(--ink-green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
     }
-    .note {
-      margin-top: 26px;
-      padding: 14px 16px;
+
+    .zen-split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .zen-img {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .zen-img img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .notice {
+      margin-top: 20px;
+      padding: 14px 18px;
       border-radius: 12px;
-      background: var(--soft-green);
+      background-color: var(--soft-green);
       border-left: 4px solid var(--earth);
       color: var(--ink-green);
-      font-size: 0.9rem;
+      font-size: 0.93rem;
     }
-    .cta {
-      margin-top: 24px;
+
+    .flow-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .flow-step {
+      background: var(--ink-green);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .flow-step span {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #d8c2a6;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .flow-step strong { font-size: 1rem; font-weight: 600; }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
     }
-    @media print {
-      body { background: #fff; }
-      .top, .cta { display: none; }
-      .card { border: none; padding: 0; }
+
+    .price-card.featured {
+      border: 2px solid var(--ink-green);
+      box-shadow: 0 12px 28px rgba(29, 53, 46, 0.08);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--earth);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .price-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink-green);
+      margin: 10px 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .price-old {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .price-list {
+      margin: 0 0 22px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .price-list li { margin-bottom: 6px; }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 24px;
+    }
+
+    .faq-group {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .faq-group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-green);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--earth);
+      flex-shrink: 0;
+    }
+
+    details {
+      border-bottom: 1px solid #efede7;
+      padding: 12px 0;
+    }
+
+    details:last-child { border-bottom: none; padding-bottom: 0; }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--ink-green);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-size: 1.1rem;
+      color: var(--earth);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after { content: '−'; }
+
+    details p {
+      margin: 8px 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-green);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fcfcfb;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(29, 53, 46, 0.2);
+      border-color: var(--ink-green);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero-grid, .zen-split, .flow-bar, .contact-box { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .contact-box { padding: 24px; }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="./index.html"><span class="dot"></span><span>stepo</span></a>
-      <div style="display:flex;gap:10px;">
-        <button class="btn" type="button" onclick="window.print()">Guardar / Imprimir PDF</button>
-        <a class="btn btn-primary" href="./index.html#contacto">Solicitar diagnóstico</a>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="stepo inicio">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>stepo</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#propuesta">Cuadros de mando</a>
+        <a href="#laboratorio">Laboratorio</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn btn-primary" href="#contacto">Solicitar diagnóstico</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="brand-dot" style="width:8px;height:8px;" aria-hidden="true"></span>
+            <span>Innovación operativa · Revisión humana</span>
+          </div>
+          <h1>Control documental y cuadros de mando para decidir a tiempo.</h1>
+          <p>
+            Visibilidad real sobre cobros, vencimientos y expedientes en un panel a medida —sin cambiar tu entorno de trabajo y con criterio humano antes de cada cierre.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacto">Empezar sin permanencia</a>
+            <a class="btn btn-secondary" href="./checklist-cierre.html">Ver checklist gratis</a>
+            <a class="btn btn-secondary" href="./stepo_dashboard_v2.html">Ver demo interactiva</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img src="./portada-stepo-zen.jpg" alt="Espacio de trabajo zen minimalista con madera clara y plantas verdes de interior" />
+          <div class="hero-caption">
+            <span><strong>Calma operativa</strong> · Datos claros, cero ruido</span>
+            <span style="color:var(--earth);font-weight:600;">stepo</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="propuesta" class="section-alt">
+      <div class="container">
+        <span class="section-tag">Por qué STEPo</span>
+        <h2>No vendemos orden estático: creamos visibilidad para tu negocio.</h2>
+        <p class="section-lead">
+          Clasificar archivos ya lo hace cualquier automatización. Lo que evita recargos, tensiones de caja y carreras de última hora es saber qué falta, cuánto compromete y qué vence en 15 días.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge-step">01</span>
+            <h3>Cobros y vencimientos juntos</h3>
+            <p>Cruza importes con fechas críticas para anticipar picos de pago, facturas sin cobrar o renovaciones antes de que venzan.</p>
+          </article>
+          <article class="card">
+            <span class="badge-step">02</span>
+            <h3>Alertas que sí se entienden</h3>
+            <p>Si falta una firma, un justificante o hay un importe duplicado, lo ves en lenguaje claro antes de enviarlo a tu gestoría.</p>
+          </article>
+          <article class="card">
+            <span class="badge-step">03</span>
+            <h3>Criterio humano detrás</h3>
+            <p>La tecnología detecta patrones; una persona valida cada excepción para que nunca dependas de una caja negra.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="laboratorio">
+      <div class="container">
+        <span class="section-tag">Innovación aplicada · Human-in-the-Loop</span>
+        <h2>Laboratorio operativo: una red de seguridad antes de cerrar.</h2>
+        <p class="section-lead">
+          Combinamos reglas de control e inteligencia explicable con revisión humana directa para priorizar lo que de verdad impacta en tu cierre.
+        </p>
+
+        <div class="flow-bar">
+          <div class="flow-step">
+            <span>Paso 1 · Lectura</span>
+            <strong>Captación y normalización de datos</strong>
+          </div>
+          <div class="flow-step">
+            <span>Paso 2 · Motor de reglas</span>
+            <strong>Detección de desfases y duplicados</strong>
+          </div>
+          <div class="flow-step">
+            <span>Paso 3 · Criterio humano</span>
+            <strong>Validación STEPo antes de avisarte</strong>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Índice de Fricción Documental</h3>
+            <p>Priorizamos cada elemento por proximidad de vencimiento, impacto económico y documentación pendiente, no por orden de llegada.</p>
+          </article>
+          <article class="card">
+            <h3>Trazabilidad y explicación</h3>
+            <p>Cada alerta incluye el motivo legible (salto de numeración, proveedor recurrente con importe inusual o justificante incompleto).</p>
+          </article>
+          <article class="card">
+            <h3>Simulación a 15 días</h3>
+            <p>Anticipa el efecto de un cobro retrasado o un trámite pendiente antes de pasar la foto final a dirección o asesoría.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 12px;">
+      <div class="container">
+        <div class="zen-split">
+          <div class="zen-img">
+            <img src="./zen-plantas-stepo.jpg" alt="Estantería serena de estudio con macetas de cerámica y plantas verdes en luz natural" />
+          </div>
+          <div>
+            <span class="section-tag">Enfoque tranquilo</span>
+            <h2>Diseñado para darte aire, no para añadirte otro software.</h2>
+            <p style="color:var(--muted);margin:0 0 12px;">
+              Sabemos que en una pyme o un proyecto autónomo no sobra tiempo para migraciones largas ni herramientas complejas. Trabajamos sobre tu ritmo actual y te entregamos un cuadro vivo, fácil de leer en un minuto.
+            </p>
+            <div class="notice">
+              <strong>Alcance claro y complementario:</strong> STEPo no sustituye a tu gestoría fiscal, contable ni legal. Preparamos el terreno para ahorrar idas y vueltas y evitar avisos de última hora.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="precios" class="section-alt">
+      <div class="container">
+        <span class="section-tag">Tarifas transparentes</span>
+        <h2>Precios de lanzamiento sin permanencia.</h2>
+        <p class="section-lead">
+          Condiciones especiales para las primeras altas antes de pasar a tarifa estándar de elaboración (importes sin IVA).
+        </p>
+
+        <div class="grid-3">
+          <article class="price-card">
+            <div>
+              <h3>Cuadro Esencial</h3>
+              <p style="color:var(--muted);font-size:0.9rem;margin:4px 0 0;">Para sacar el caos de encima y ver tus plazos claros.</p>
+              <div class="price-amount">190 €</div>
+              <span class="price-old">Tarifa elaboración: 320 € · pago único</span>
+              <ul class="price-list">
+                <li>Diagnóstico inicial y estructura base</li>
+                <li>Registro centralizado de cobros y vencimientos</li>
+                <li>Checklist lista para enviar a tu gestoría</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="#contacto">Elegir Cuadro Esencial</a>
+          </article>
+
+          <article class="price-card featured">
+            <span class="price-badge">Más elegido</span>
+            <div>
+              <h3>Cuadro a Medida + Análisis</h3>
+              <p style="color:var(--muted);font-size:0.9rem;margin:4px 0 0;">Tu panel visual vivo con alertas y criterio humano.</p>
+              <div class="price-amount">340 €</div>
+              <span class="price-old">Tarifa elaboración: 560 € · pago único</span>
+              <ul class="price-list">
+                <li>Todo lo del Cuadro Esencial</li>
+                <li>Panel interactivo con tu marca y gráficos KPI</li>
+                <li>Reglas de detección de anomalías y duplicados</li>
+                <li>Primera revisión humana incluida</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="#contacto">Elegir Cuadro a Medida</a>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <h3>Seguimiento Mensual</h3>
+              <p style="color:var(--muted);font-size:0.9rem;margin:4px 0 0;">Para mantenerlo vivo sin que tengas que tocarlo tú.</p>
+              <div class="price-amount">95 €<span style="font-size:0.95rem;font-weight:500;color:var(--muted);">/mes</span></div>
+              <span class="price-old">Tarifa estándar: 150 €/mes · sin permanencia</span>
+              <ul class="price-list">
+                <li>Actualización periódica del cuadro de mando</li>
+                <li>Revisión humana de excepciones y firmas</li>
+                <li>Aviso anticipado de vencimientos a 15 días</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="#contacto">Consultar seguimiento</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <span class="section-tag">Preguntas frecuentes</span>
+        <h2>Todo lo que necesitas saber antes de empezar.</h2>
+        <p class="section-lead">
+          Resolvemos de forma directa las dudas habituales sobre privacidad, tiempos, encaje con tu gestoría y metodología.
+        </p>
+
+        <div class="faq-grid">
+          <div class="faq-group">
+            <h3 class="faq-group-title"><span class="faq-dot"></span>Privacidad y seguridad de tus datos</h3>
+            <details open>
+              <summary>¿Tengo que subir facturas sensibles a una plataforma externa?</summary>
+              <p>No. Priorizamos trabajar con acceso controlado sobre tu propio entorno y bajo acuerdo de confidencialidad claro desde el inicio.</p>
+            </details>
+            <details>
+              <summary>¿Quién ve mi información?</summary>
+              <p>Únicamente las personas asignadas a tu revisión. No compartimos datos con terceros ni los usamos para entrenar modelos públicos.</p>
+            </details>
+          </div>
+
+          <div class="faq-group">
+            <h3 class="faq-group-title"><span class="faq-dot"></span>Puesta en marcha y tiempo</h3>
+            <details open>
+              <summary>¿Cuánto tiempo real me va a costar a mí o a mi equipo?</summary>
+              <p>En la mayoría de casos, dos breves sesiones de 30 minutos para entender tus prioridades y validar el resultado. El resto lo preparamos nosotros.</p>
+            </details>
+            <details>
+              <summary>¿En cuánto tiempo tengo el primer cuadro funcionando?</summary>
+              <p>Un Cuadro Esencial suele entregarse operativo en pocos días laborables; uno a medida con reglas de análisis se acuerda con calendario cerrado antes de empezar.</p>
+            </details>
+          </div>
+
+          <div class="faq-group">
+            <h3 class="faq-group-title"><span class="faq-dot"></span>Relación con tu gestoría</h3>
+            <details open>
+              <summary>¿STEPo sustituye a mi asesoría fiscal o contable?</summary>
+              <p>No. No presentamos impuestos ni emitimos asesoramiento fiscal o legal. Preparamos y revisamos la información para que tu gestoría trabaje sin errores ni retrasos.</p>
+            </details>
+            <details>
+              <summary>¿Mi gestoría puede aprovechar el resultado?</summary>
+              <p>Sí. Reciben información coherente, completa y con avisos resueltos de antemano, reduciendo correos de ida y vuelta en cada cierre.</p>
+            </details>
+          </div>
+
+          <div class="faq-group">
+            <h3 class="faq-group-title"><span class="faq-dot"></span>Innovación y supervisión humana</h3>
+            <details open>
+              <summary>¿Qué significa Human-in-the-Loop en mi día a día?</summary>
+              <p>Significa que un sistema detecta duplicados, desfases o faltas de firma, y una persona de STEPo lo comprueba antes de avisarte.</p>
+            </details>
+            <details>
+              <summary>¿Tengo que aprender un software nuevo?</summary>
+              <p>No. Te entregamos un panel visual muy intuitivo (puedes probarlo en la demo interactiva) pensado para consultar en segundos sin curva de aprendizaje.</p>
+            </details>
+          </div>
+
+          <div class="faq-group" style="grid-column: 1 / -1;">
+            <h3 class="faq-group-title"><span class="faq-dot"></span>Precios, lanzamiento y condiciones</h3>
+            <details>
+              <summary>¿Hay permanencia o letra pequeña en la tarifa de lanzamiento?</summary>
+              <p>Ninguna. Los packs de elaboración son de pago único y el seguimiento mensual se puede pausar o cancelar sin penalización.</p>
+            </details>
+            <details>
+              <summary>¿Qué pasa si mi operativa cambia o necesito ajustar indicadores?</summary>
+              <p>Incluimos una ronda de ajuste tras la primera entrega para asegurarnos de que el cuadro refleja tus indicadores reales y te resulta útil desde la primera semana.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section-alt">
+      <div class="container">
+        <span class="section-tag">Contacto</span>
+        <h2>Cuéntanos qué necesitas controlar este mes.</h2>
+        <p class="section-lead">
+          Escríbenos y te responderemos con una propuesta clara, sin tecnicismos y adaptada a tu volumen real.
+        </p>
+
+        <div class="contact-box">
+          <div>
+            <h3 style="margin-top:0;color:var(--ink-green);">Canal directo</h3>
+            <p style="color:var(--muted);margin-top:6px;">
+              Correo oficial: <a href="mailto:stepogestion@gmail.com" style="color:var(--ink-green);font-weight:600;">stepogestion@gmail.com</a>
+            </p>
+            <p style="color:var(--muted);margin-top:12px;font-size:0.94rem;">
+              Al enviar el formulario recibirás acuse de recibo automático y revisaremos tu mensaje con supervisión humana.
+            </p>
+            <div class="notice" style="margin-top:20px;">
+              <strong>Recursos disponibles:</strong><br />
+              <a href="./checklist-cierre.html" style="font-weight:600;text-decoration:underline;">Ver checklist de cierre gratis →</a><br />
+              <a href="./stepo_dashboard_v2.html" style="font-weight:600;text-decoration:underline;">Abrir demo interactiva del panel →</a>
+            </div>
+          </div>
+
+          <form action="https://formsubmit.co/stepogestion@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nueva consulta desde STEPo Web" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+
+            <div class="form-group">
+              <label for="nombre">Nombre o empresa</label>
+              <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre o razón social" />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" required placeholder="tu@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label for="plan">¿Qué te interesa explorar?</label>
+              <select id="plan" name="plan">
+                <option value="Cuadro Esencial (190 € lanzamiento)">Cuadro Esencial (190 € lanzamiento)</option>
+                <option value="Cuadro a Medida + Análisis (340 € lanzamiento)" selected>Cuadro a Medida + Análisis (340 € lanzamiento)</option>
+                <option value="Seguimiento Mensual (95 €/mes lanzamiento)">Seguimiento Mensual (95 €/mes lanzamiento)</option>
+                <option value="Diagnóstico / Consulta general">Diagnóstico / Consulta general</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">¿Qué te gustaría resolver primero?</label>
+              <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Ej.: cobros pendientes, vencimientos a 15 días, justificación de una subvención..."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%;">Enviar consulta</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong style="color:var(--ink-green);">STEPo | Gestión y Estrategia</strong> ·
+        <a href="mailto:stepogestion@gmail.com">stepogestion@gmail.com</a>
+      </div>
+      <div>
+        <a href="https://stepogestion.netlify.app/" target="_blank" rel="noopener noreferrer">stepogestion.netlify.app</a>
       </div>
     </div>
-
-    <article class="card">
-      <span class="tag">Recurso gratuito · Autoservicio</span>
-      <h1>Checklist de cierre mensual antes de pasar a gestoría</h1>
-      <p class="lead">
-        Comprobación rápida para detectar huecos, vencimientos o incidencias antes de enviar el mes.
-      </p>
-
-      <h2>1. Entrada y carpetas</h2>
-      <label class="item"><input type="checkbox" /><span>Buzón de entrada revisado (sin PDFs sueltos ni capturas pendientes de clasificar).</span></label>
-      <label class="item"><input type="checkbox" /><span>Nombres coherentes (fecha, categoría, proveedor/cliente e importe cuando aplique).</span></label>
-
-      <h2>2. Facturación y cobros</h2>
-      <label class="item"><input type="checkbox" /><span>Facturas emitidas revisadas (sin saltos de numeración ni borradores olvidados).</span></label>
-      <label class="item"><input type="checkbox" /><span>Facturas recibidas comprobadas (importe, fecha y justificante legible).</span></label>
-
-      <h2>3. Contratos, trámites y vencimientos</h2>
-      <label class="item"><input type="checkbox" /><span>Firmas pendientes, anexos o renovaciones marcadas para revisión.</span></label>
-      <label class="item"><input type="checkbox" /><span>Próximos vencimientos a 15 días anotados para anticipar caja.</span></label>
-
-      <div class="note">
-        <strong>Alcance:</strong> Guía orientativa de orden documental. STEPo no presta asesoría fiscal, contable ni legal.
-      </div>
-
-      <div class="cta">
-        <a class="btn btn-primary" href="./index.html#contacto">¿Quieres que lo apliquemos a tu panel?</a>
-        <a class="btn" href="./index.html">Volver a stepo</a>
-      </div>
-    </article>
-  </div>
+  </footer>
 </body>
 </html>
