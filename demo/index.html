@@ -1,263 +1,238 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#20372e">
-<title>STEPo | Panel de control documental</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>
-:root{--green:#20372e;--green2:#30483d;--ink:#252c27;--muted:#69736c;--paper:#f5f3ed;--white:#fffefa;--sand:#d8cbb8;--line:#e5e1d8;--accent:#a88f70;--max:1120px}
-*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 "DM Sans",Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.serif{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:-.03em}.eyebrow{font-size:.68rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:var(--accent)}
-header{background:rgba(255,254,250,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:1.9rem;font-weight:700;letter-spacing:-.09em;color:var(--green);line-height:1}.brand small{display:block;font-size:.46rem;letter-spacing:.18em;margin-top:6px}.nav-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;background:var(--green);color:#fffefa;border:1px solid var(--green);font-size:.8rem;font-weight:600;cursor:pointer}.btn:hover{background:var(--green2)}.outline{background:transparent;color:var(--green)}.outline:hover{background:var(--green);color:#fffefa}
-main{padding:44px 0 72px;display:grid;gap:24px}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.head h1{font:clamp(2.1rem,4vw,3.1rem)/1.08 "Playfair Display",Georgia,serif;color:var(--green);margin:8px 0 6px}.head p{margin:0;color:var(--muted);font-size:.92rem}
-.panel{background:var(--white);border:1px solid var(--line);padding:22px}.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}.filter-group{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,input{padding:10px 12px;border:1px solid #dcded6;background:#fffefa;font:.85rem "DM Sans",sans-serif;color:var(--ink)}
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.kpi{background:var(--white);padding:24px}.kpi .label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}.kpi .val{font:2.2rem/1.1 "Playfair Display",Georgia,serif;color:var(--green);margin:10px 0 4px}.kpi .sub{font-size:.78rem;color:var(--muted)}
-.charts{display:grid;grid-template-columns:1fr 1fr;gap:20px}.chart-box{background:var(--white);border:1px solid var(--line);padding:24px}.chart-box h2{font:1.35rem/1.2 "Playfair Display",Georgia,serif;color:var(--green);margin:4px 0 16px}.chart-wrap{position:relative;height:240px}
-.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.86rem}th{text-align:left;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);background:var(--paper)}td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;color:var(--green);font-weight:600}.right{text-align:right}.center{text-align:center}
-.pill{display:inline-block;padding:4px 10px;font-size:.74rem;border:1px solid var(--line);background:var(--paper);color:var(--green)}.pill-warn{border-color:#d8cbb8;background:#f7f2e8;color:#6c5228}.pill-alert{border-color:#d9a7a0;background:#fdf1ef;color:#8a2c22}.pill-ok{border-color:#b8cfc4;background:#eff7f3;color:#20372e}
-.modal{position:fixed;inset:0;background:rgba(24,42,35,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal.open{display:flex}.modal-card{background:var(--white);border:1px solid var(--line);width:min(540px,100%);padding:28px;display:grid;gap:14px}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h3{font:1.5rem/1.2 "Playfair Display",Georgia,serif;color:var(--green);margin:0}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:grid;gap:5px;font-size:.76rem;font-weight:600;color:#46534a}
-footer{background:#182a23;color:#dce2dc;padding:26px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:.76rem;color:#bfc9c1}
-@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}}
-@media(max-width:560px){.wrap{width:calc(100% - 32px)}.kpis,.grid-2{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>stepo — Panel de Control de Orden Documental</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            stepo: {
+              DEFAULT: '#1d352e',   /* Verde bosque oscuro */
+              dark: '#142621',      /* Verde bosque hover */
+              light: '#edf2ef',     /* Verde suave de fondo/badges */
+              earth: '#9b7a54',     /* Marrón cálido / tierra (acento) */
+              bg: '#f6f5f0',        /* Blanco roto / marfil suave */
+              line: '#e2dfd7',      /* Borde neutro cálido */
+              muted: '#5a6561'      /* Texto secundario */
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #f6f5f0;
+      font-family: 'Inter', sans-serif;
+      color: #222b28;
+      -webkit-font-smoothing: antialiased;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f0eee7;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbc6b8;
+      border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #a8a293;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .modal-animate {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+  </style>
 </head>
-<body>
-<header><div class="wrap nav"><a class="brand" href="/">stepo<small>GESTIÓN, ESTRATEGIA &amp; ORDEN</small></a><div class="nav-actions"><a class="btn outline" href="/">Volver a la portada</a><button class="btn" id="openModal">+ Nuevo registro</button></div></div></header>
+<body class="min-h-screen flex flex-col">
 
-<main class="wrap">
-  <div class="head">
-    <div>
-      <div class="eyebrow">Vista de demostración · Datos ficticios</div>
-      <h1 class="serif">Panel de control documental</h1>
-      <p>Seguimiento de vencimientos, estados y clasificación · Referencia 28/12/2026</p>
+  <!-- Cabecera Superior -->
+  <header class="bg-white/95 backdrop-blur-sm border-b border-stepo-line sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <a href="https://stepogestion.netlify.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 shrink-0" title="Ir a stepogestion.netlify.app">
+          <span class="w-3 h-3 rounded-full bg-stepo-earth inline-block"></span>
+          <span class="text-2xl font-bold tracking-tight text-stepo lowercase">stepo</span>
+        </a>
+        <div class="hidden sm:block h-6 w-px bg-stepo-line"></div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg font-semibold text-stepo tracking-tight">Panel de Orden Documental</h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-stepo-light text-stepo border border-stepo-line">
+              DEMO
+            </span>
+          </div>
+          <p class="text-xs text-stepo-muted">Vista ejecutiva de control y vencimientos (Datos ficticios · Ref: 28/12/2026)</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <button id="openModalBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-stepo hover:bg-stepo-dark text-white font-medium text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm cursor-pointer">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>Nuevo documento</span>
+        </button>
+      </div>
     </div>
-  </div>
+  </header>
 
-  <section class="panel filters">
-    <div class="filter-group">
-      <select id="filterCat">
-        <option value="Todas">Todas las categorías</option>
-        <option value="Factura recibida">Factura recibida</option>
-        <option value="Factura emitida">Factura emitida</option>
-        <option value="Contrato">Contrato</option>
-        <option value="Subvención/Trámite">Subvención/Trámite</option>
-        <option value="Nómina/RRHH">Nómina/RRHH</option>
-      </select>
-      <select id="filterStatus">
-        <option value="Todos">Todos los estados</option>
-        <option value="Pendiente">Pendiente</option>
-        <option value="En revisión">En revisión</option>
-        <option value="Requiere atención">Requiere atención</option>
-        <option value="Listo / Archivado">Listo / Archivado</option>
-      </select>
-      <button class="btn outline" id="resetBtn" type="button">Limpiar</button>
-    </div>
-    <input id="searchInput" type="search" placeholder="Buscar concepto, ID o nota...">
-  </section>
+  <!-- Contenido Principal -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-  <section class="kpis">
-    <div class="kpi"><div class="label">Total registros</div><div class="val" id="kpiTotal">0</div><div class="sub">Vista filtrada</div></div>
-    <div class="kpi"><div class="label">En curso</div><div class="val" id="kpiPending">0</div><div class="sub">Pendiente o en revisión</div></div>
-    <div class="kpi"><div class="label">Requieren atención</div><div class="val" id="kpiAttention">0</div><div class="sub">Revisión prioritaria</div></div>
-    <div class="kpi"><div class="label">Vencimientos (15d)</div><div class="val" id="kpiUpcoming">0</div><div class="sub">Próximos 15 días</div></div>
-  </section>
-
-  <section class="charts">
-    <div class="chart-box"><div class="eyebrow">Estados</div><h2 class="serif">Distribución documental</h2><div class="chart-wrap"><canvas id="statusChart"></canvas></div></div>
-    <div class="chart-box"><div class="eyebrow">Volumen</div><h2 class="serif">Importe (€) por categoría</h2><div class="chart-wrap"><canvas id="categoryChart"></canvas></div></div>
-  </section>
-
-  <section class="panel" style="padding:0">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th><th>Concepto</th><th>Categoría</th><th class="right">Importe</th><th>Vencimiento</th><th class="center">Plazo</th><th>Estado</th><th>Notas</th>
-          </tr>
-        </thead>
-        <tbody id="tbody"></tbody>
-      </table>
-    </div>
-  </section>
-</main>
-
-<div class="modal" id="modal">
-  <form class="modal-card" id="docForm">
-    <div class="modal-head"><h3 class="serif">Añadir registro (Demo)</h3><button type="button" class="btn outline" id="closeModal">Cerrar</button></div>
-    <label>Concepto<input id="fConcept" required placeholder="Ej: Renovación póliza 2027"></label>
-    <div class="grid-2">
-      <label>Categoría<select id="fCat"><option>Factura recibida</option><option>Factura emitida</option><option>Contrato</option><option>Subvención/Trámite</option><option>Nómina/RRHH</option></select></label>
-      <label>Importe (€)<input id="fAmount" type="number" step="0.01" min="0" value="0.00"></label>
-    </div>
-    <div class="grid-2">
-      <label>Vencimiento<input id="fDate" type="date" required value="2027-01-08"></label>
-      <label>Estado<select id="fStatus"><option>Pendiente</option><option>En revisión</option><option>Requiere atención</option><option>Listo / Archivado</option></select></label>
-    </div>
-    <label>Notas<input id="fNotes" placeholder="Observación breve"></label>
-    <button class="btn" type="submit">Guardar en demo</button>
-  </form>
-</div>
-
-<footer><div class="wrap foot"><span>STEPo · Orden documental y estrategia operativa</span><span>Maqueta interactiva · Datos ficticios</span></div></footer>
-
-<script>
-const REF = new Date('2026-12-28T00:00:00');
-let docs = [
-  {id:'DOC-001',concept:'Iberdrola - Luz Noviembre',cat:'Factura recibida',amount:120.50,due:'2026-12-30',status:'Pendiente',notes:'Revisar cargo'},
-  {id:'DOC-002',concept:'Alquiler Oficina 2027',cat:'Contrato',amount:650.00,due:'2027-01-05',status:'Requiere atención',notes:'Pendiente de firma'},
-  {id:'DOC-003',concept:'Cliente Alpha - Consultoría',cat:'Factura emitida',amount:980.00,due:'2027-01-20',status:'Listo / Archivado',notes:'Archivado'},
-  {id:'DOC-004',concept:'Ayuda Digitalización Pyme',cat:'Subvención/Trámite',amount:0.00,due:'2027-01-10',status:'En revisión',notes:'Confirmación en curso'},
-  {id:'DOC-005',concept:'Nómina Diciembre',cat:'Nómina/RRHH',amount:1450.00,due:'2027-01-02',status:'Pendiente',notes:'Validar importe'}
-];
-const statuses = ['Pendiente','En revisión','Requiere atención','Listo / Archivado'];
-const cats = ['Factura recibida','Factura emitida','Contrato','Subvención/Trámite','Nómina/RRHH'];
-const statusClass = {'Pendiente':'pill-warn','En revisión':'pill','Requiere atención':'pill-alert','Listo / Archivado':'pill-ok'};
-const colors = ['#a88f70','#5b7a6d','#8f4b43','#20372e'];
-let chStatus, chCat;
-
-const daysLeft = d => Math.round((new Date(d+'T00:00:00') - REF)/86400000);
-const eur = v => new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(v);
-
-function filteredDocs(){
-  const c = filterCat.value, s = filterStatus.value, q = searchInput.value.trim().toLowerCase();
-  return docs.filter(d => (c==='Todas'||d.cat===c) && (s==='Todos'||d.status===s) && (!q || d.id.toLowerCase().includes(q) || d.concept.toLowerCase().includes(q) || (d.notes||'').toLowerCase().includes(q)));
-}
-
-function render(){
-  const list = filteredDocs();
-  kpiTotal.textContent = list.length;
-  kpiPending.textContent = list.filter(d => d.status==='Pendiente' || d.status==='En revisión').length;
-  kpiAttention.textContent = list.filter(d => d.status==='Requiere atención').length;
-  kpiUpcoming.textContent = list.filter(d => { const n = daysLeft(d.due); return n>=0 && n<=15 && d.status!=='Listo / Archivado'; }).length;
-
-  tbody.innerHTML = list.map(d => {
-    const n = daysLeft(d.due);
-    const plazo = d.status==='Listo / Archivado' ? 'OK' : (n<0 ? `Vencido (${Math.abs(n)}d)` : `${n}d`);
-    return `<tr>
-      <td class="mono">${d.id}</td>
-      <td>${d.concept}</td>
-      <td>${d.cat}</td>
-      <td class="right">${eur(d.amount)}</td>
-      <td>${d.due}</td>
-      <td class="center">${plazo}</td>
-      <td><select class="pill ${statusClass[d.status]||''}" onchange="setStatus('${d.id}',this.value)">${statuses.map(st=>`<option ${st===d.status?'selected':''}>${st}</option>`).join('')}</select></td>
-      <td>${d.notes||'-'}</td>
-    </tr>`;
-  }).join('');
-
-  const sData = statuses.map(st => list.filter(d=>d.status===st).length);
-  const cData = cats.map(ct => list.filter(d=>d.cat===ct).reduce((a,b)=>a+Number(b.amount||0),0));
-
-  if(chStatus){ chStatus.data.datasets[0].data = sData; chStatus.update(); }
-  else chStatus = new Chart(statusChart,{type:'doughnut',data:{labels:statuses,datasets:[{data:sData,backgroundColor:colors,borderColor:'#fffefa',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'64%',plugins:{legend:{position:'bottom'}}}});
-
-  if(chCat){ chCat.data.datasets[0].data = cData; chCat.update(); }
-  else chCat = new Chart(categoryChart,{type:'bar',data:{labels:cats,datasets:[{data:cData,backgroundColor:'#20372e'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
-}
-
-window.setStatus = (id,val) => { const d = docs.find(x=>x.id===id); if(d){ d.status=val; render(); } };
-[filterCat,filterStatus,searchInput].forEach(el => el.addEventListener('input',render));
-resetBtn.onclick = () => { filterCat.value='Todas'; filterStatus.value='Todos'; searchInput.value=''; render(); };
-openModal.onclick = () => modal.classList.add('open');
-closeModal.onclick = () => modal.classList.remove('open');
-docForm.onsubmit = e => {
-  e.preventDefault();
-  docs.unshift({id:`DOC-${String(docs.length+1).padStart(3,'0')}`,concept:fConcept.value.trim(),cat:fCat.value,amount:parseFloat(fAmount.value)||0,due:fDate.value,status:fStatus.value,notes:fNotes.value.trim()});
-  e.target.reset(); fAmount.value='0.00'; fDate.value='2027-01-08'; modal.classList.remove('open'); render();
-};
-render();
-</script>
-</body></html>
-          <option value="Todos">Todos</option>
-          <option value="Pendiente">Pendiente</option>
-          <option value="En revisión">En revisión</option>
-          <option value="Requiere atención">Requiere atención</option>
-          <option value="Listo / Archivado">Listo / Archivado</option>
-        </select>
-        <button id="resetFiltersBtn" class="text-xs font-medium text-stepo hover:text-stepo-dark px-3 py-2 rounded-xl hover:bg-stepo-light cursor-pointer">Limpiar filtros</button>
+    <!-- Barra de Filtros Rápidos -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-stepo-line flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-sm font-medium text-stepo">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-stepo-earth"></i>
+        <span>Filtros rápidos</span>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">
+          <label for="filterCategory" class="text-xs font-medium text-stepo-muted">Categoría:</label>
+          <select id="filterCategory" class="bg-stepo-bg border border-stepo-line text-slate-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo transition-all cursor-pointer">
+            <option value="Todas">Todas</option>
+            <option value="Factura recibida">Factura recibida</option>
+            <option value="Factura emitida">Factura emitida</option>
+            <option value="Contrato">Contrato</option>
+            <option value="Subvención/Trámite">Subvención/Trámite</option>
+            <option value="Nómina/RRHH">Nómina/RRHH</option>
+          </select>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">
+          <label for="filterStatus" class="text-xs font-medium text-stepo-muted">Estado:</label>
+          <select id="filterStatus" class="bg-stepo-bg border border-stepo-line text-slate-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo transition-all cursor-pointer">
+            <option value="Todos">Todos</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="En revisión">En revisión</option>
+            <option value="Requiere atención">Requiere atención</option>
+            <option value="Listo / Archivado">Listo / Archivado</option>
+          </select>
+        </div>
+        <button id="resetFiltersBtn" class="text-xs font-medium text-stepo hover:text-stepo-dark px-3 py-2 rounded-xl hover:bg-stepo-light transition-colors cursor-pointer">
+          Limpiar filtros
+        </button>
       </div>
     </section>
 
+    <!-- Fila de 4 Tarjetas KPI -->
     <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
+      <!-- KPI 1: Total Documentos -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stepo-line flex items-start justify-between">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total documentos</p>
-          <h3 id="kpiTotal" class="text-3xl font-bold text-slate-900 mt-2">0</h3>
-          <p class="text-xs text-slate-400 mt-1">Registrados en vista actual</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-stepo-muted">Total documentos</p>
+          <h3 id="kpiTotal" class="text-3xl font-bold text-stepo mt-2">0</h3>
+          <p class="text-xs text-stepo-muted mt-1">Registrados en vista actual</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-stepo-light text-stepo flex items-center justify-center shrink-0"><i data-lucide="files" class="w-5 h-5"></i></div>
+        <div class="w-10 h-10 rounded-xl bg-stepo-light text-stepo flex items-center justify-center shrink-0">
+          <i data-lucide="files" class="w-5 h-5"></i>
+        </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
+      <!-- KPI 2: Pendientes / En revisión -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stepo-line flex items-start justify-between">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pendientes / En revisión</p>
-          <h3 id="kpiPending" class="text-3xl font-bold text-amber-600 mt-2">0</h3>
-          <p class="text-xs text-slate-400 mt-1">En proceso administrativo</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-stepo-muted">Pendientes / En revisión</p>
+          <h3 id="kpiPending" class="text-3xl font-bold text-amber-700 mt-2">0</h3>
+          <p class="text-xs text-stepo-muted mt-1">En proceso administrativo</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></div>
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
+          <i data-lucide="clock" class="w-5 h-5"></i>
+        </div>
       </div>
 
-      <div id="kpiAttentionCard" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between transition-colors">
+      <!-- KPI 3: Requieren atención -->
+      <div id="kpiAttentionCard" class="bg-white rounded-2xl p-5 shadow-sm border border-stepo-line flex items-start justify-between transition-colors">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Requieren atención</p>
-          <h3 id="kpiAttention" class="text-3xl font-bold text-rose-600 mt-2">0</h3>
-          <p id="kpiAttentionSub" class="text-xs text-rose-500 mt-1">Acción humana necesaria</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-stepo-muted">Requieren atención</p>
+          <h3 id="kpiAttention" class="text-3xl font-bold text-rose-700 mt-2">0</h3>
+          <p id="kpiAttentionSub" class="text-xs text-rose-600 mt-1">Acción humana necesaria</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i data-lucide="alert-circle" class="w-5 h-5"></i></div>
+        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-circle" class="w-5 h-5"></i>
+        </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
+      <!-- KPI 4: Próximos vencimientos (15 días) -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stepo-line flex items-start justify-between">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Próximos vencimientos</p>
-          <h3 id="kpiUpcoming" class="text-3xl font-bold text-stepo mt-2">0</h3>
-          <p class="text-xs text-slate-400 mt-1">En los próximos 15 días</p>
+          <p class="text-xs font-semibold uppercase tracking-wider text-stepo-muted">Próximos vencimientos</p>
+          <h3 id="kpiUpcoming" class="text-3xl font-bold text-stepo-earth mt-2">0</h3>
+          <p class="text-xs text-stepo-muted mt-1">En los próximos 15 días</p>
         </div>
-        <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0"><i data-lucide="calendar-clock" class="w-5 h-5"></i></div>
+        <div class="w-10 h-10 rounded-xl bg-[#f5efe8] text-stepo-earth flex items-center justify-center shrink-0">
+          <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+        </div>
       </div>
     </section>
 
+    <!-- Sección de Gráficos Interactivos -->
     <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col">
+      <!-- Gráfico de Anillo: Distribución por Estado -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-stepo-line flex flex-col">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-base font-semibold text-slate-900">Distribución por Estado</h2>
-            <p class="text-xs text-slate-500">Proporción de documentos según su fase actual</p>
+            <h2 class="text-base font-semibold text-stepo">Distribución por Estado</h2>
+            <p class="text-xs text-stepo-muted">Proporción de documentos según su fase actual</p>
           </div>
-          <i data-lucide="pie-chart" class="w-5 h-5 text-slate-400"></i>
+          <i data-lucide="pie-chart" class="w-5 h-5 text-stepo-earth"></i>
         </div>
-        <div class="relative h-64 w-full flex-1 flex items-center justify-center"><canvas id="statusChart"></canvas></div>
+        <div class="relative h-64 w-full flex-1 flex items-center justify-center">
+          <canvas id="statusChart"></canvas>
+        </div>
       </div>
 
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col">
+      <!-- Gráfico de Barras: Importe total (€) por Categoría -->
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-stepo-line flex flex-col">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-base font-semibold text-slate-900">Importe total (€) por Categoría</h2>
-            <p class="text-xs text-slate-500">Volumen económico clasificado en el periodo</p>
+            <h2 class="text-base font-semibold text-stepo">Importe total (€) por Categoría</h2>
+            <p class="text-xs text-stepo-muted">Volumen económico clasificado en el periodo</p>
           </div>
-          <i data-lucide="bar-chart-3" class="w-5 h-5 text-slate-400"></i>
+          <i data-lucide="bar-chart-3" class="w-5 h-5 text-stepo-earth"></i>
         </div>
-        <div class="relative h-64 w-full flex-1"><canvas id="categoryChart"></canvas></div>
+        <div class="relative h-64 w-full flex-1">
+          <canvas id="categoryChart"></canvas>
+        </div>
       </div>
     </section>
 
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-      <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <!-- Tabla de Registro Documental -->
+    <section class="bg-white rounded-2xl shadow-sm border border-stepo-line overflow-hidden">
+      <div class="p-5 border-b border-stepo-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 class="text-base font-semibold text-slate-900">Registro Documental y Próximos Vencimientos</h2>
-          <p class="text-xs text-slate-500">Cambia el estado directamente en la tabla para probar la actualización en vivo</p>
+          <h2 class="text-base font-semibold text-stepo">Registro Documental y Próximos Vencimientos</h2>
+          <p class="text-xs text-stepo-muted">Cambia el estado directamente en la tabla para probar la actualización en vivo</p>
         </div>
         <div class="relative w-full sm:w-72">
-          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input type="text" id="searchInput" placeholder="Buscar por concepto, ID o notas..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+          <i data-lucide="search" class="w-4 h-4 text-stepo-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="searchInput" placeholder="Buscar por concepto, ID o notas..." class="w-full pl-9 pr-4 py-2 bg-stepo-bg border border-stepo-line rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo transition-all">
         </div>
       </div>
 
       <div class="overflow-x-auto custom-scrollbar">
         <table class="w-full text-left border-collapse">
           <thead>
-            <tr class="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <tr class="bg-stepo-bg/70 border-b border-stepo-line text-xs font-semibold text-stepo-muted uppercase tracking-wider">
               <th class="py-3.5 px-4 whitespace-nowrap">ID</th>
               <th class="py-3.5 px-4 whitespace-nowrap">Concepto / Proveedor</th>
               <th class="py-3.5 px-4 whitespace-nowrap">Categoría</th>
@@ -268,38 +243,60 @@ render();
               <th class="py-3.5 px-4">Notas</th>
             </tr>
           </thead>
-          <tbody id="documentsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+          <tbody id="documentsTableBody" class="divide-y divide-stepo-line/60 text-sm">
+            <!-- Filas generadas por JavaScript -->
+          </tbody>
         </table>
       </div>
+      <!-- Estado vacío -->
       <div id="emptyState" class="hidden py-12 px-4 text-center">
-        <h3 class="text-sm font-medium text-slate-700">No se encontraron documentos</h3>
-        <p class="text-xs text-slate-500 mt-1">Prueba a cambiar los filtros o el término de búsqueda.</p>
+        <div class="w-12 h-12 rounded-full bg-stepo-bg text-stepo-muted flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="file-search" class="w-6 h-6"></i>
+        </div>
+        <h3 class="text-sm font-medium text-stepo">No se encontraron documentos</h3>
+        <p class="text-xs text-stepo-muted mt-1">Prueba a cambiar los filtros o el término de búsqueda.</p>
       </div>
     </section>
+
   </main>
 
-  <footer class="mt-auto py-6 border-t border-slate-200 bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <p class="font-medium text-slate-600">Stepo Gestión · Orden documental y secretaría virtual con criterio humano</p>
-      <p>Maqueta interactiva de demostración · Datos ficticios</p>
+  <!-- Pie de página -->
+  <footer class="mt-auto py-6 border-t border-stepo-line bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stepo-muted">
+      <p class="font-medium text-stepo">STEPo | Gestión y Estrategia · Orden documental y secretaría virtual con criterio humano</p>
+      <div class="flex items-center gap-4">
+        <a href="mailto:stepogestion@gmail.com" class="hover:text-stepo font-medium transition-colors">stepogestion@gmail.com</a>
+        <span>·</span>
+        <a href="https://stepogestion.netlify.app/" target="_blank" rel="noopener noreferrer" class="hover:text-stepo transition-colors">stepogestion.netlify.app</a>
+      </div>
     </div>
   </footer>
 
-  <div id="addDocModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
-    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden modal-animate">
-      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-        <h3 class="text-base font-semibold text-slate-900">Añadir nuevo documento (Demo)</h3>
-        <button id="closeModalBtn" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+  <!-- Modal: Añadir Nuevo Documento (Demo) -->
+  <div id="addDocModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1d352e]/35 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-stepo-line w-full max-w-lg overflow-hidden modal-animate">
+      <div class="px-6 py-4 border-b border-stepo-line flex items-center justify-between bg-stepo-bg/60">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-stepo-light text-stepo flex items-center justify-center">
+            <i data-lucide="file-plus-2" class="w-4 h-4"></i>
+          </div>
+          <h3 class="text-base font-semibold text-stepo">Añadir nuevo documento (Demo)</h3>
+        </div>
+        <button id="closeModalBtn" class="text-stepo-muted hover:text-stepo p-1 rounded-lg hover:bg-stepo-light transition-colors cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
       </div>
+
       <form id="newDocForm" class="p-6 space-y-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div class="sm:col-span-2">
-            <label for="docConcept" class="block text-xs font-semibold text-slate-700 mb-1">Concepto / Proveedor *</label>
-            <input type="text" id="docConcept" required placeholder="Ej: Seguro Multirriesgo 2027" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+            <label for="docConcept" class="block text-xs font-semibold text-stepo mb-1">Concepto / Proveedor *</label>
+            <input type="text" id="docConcept" required placeholder="Ej: Seguro Multirriesgo 2027" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
           </div>
+
           <div>
-            <label for="docCategory" class="block text-xs font-semibold text-slate-700 mb-1">Categoría *</label>
-            <select id="docCategory" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+            <label for="docCategory" class="block text-xs font-semibold text-stepo mb-1">Categoría *</label>
+            <select id="docCategory" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
               <option value="Factura recibida">Factura recibida</option>
               <option value="Factura emitida">Factura emitida</option>
               <option value="Contrato">Contrato</option>
@@ -307,58 +304,70 @@ render();
               <option value="Nómina/RRHH">Nómina/RRHH</option>
             </select>
           </div>
+
           <div>
-            <label for="docAmount" class="block text-xs font-semibold text-slate-700 mb-1">Importe (€)</label>
-            <input type="number" id="docAmount" step="0.01" min="0" value="0.00" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+            <label for="docAmount" class="block text-xs font-semibold text-stepo mb-1">Importe (€)</label>
+            <input type="number" id="docAmount" step="0.01" min="0" value="0.00" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
           </div>
+
           <div>
-            <label for="docDueDate" class="block text-xs font-semibold text-slate-700 mb-1">Fecha de vencimiento *</label>
-            <input type="date" id="docDueDate" required value="2027-01-08" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+            <label for="docDueDate" class="block text-xs font-semibold text-stepo mb-1">Fecha de vencimiento *</label>
+            <input type="date" id="docDueDate" required value="2027-01-08" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
           </div>
+
           <div>
-            <label for="docStatus" class="block text-xs font-semibold text-slate-700 mb-1">Estado inicial</label>
-            <select id="docStatus" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+            <label for="docStatus" class="block text-xs font-semibold text-stepo mb-1">Estado inicial</label>
+            <select id="docStatus" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
               <option value="Pendiente">Pendiente</option>
               <option value="En revisión">En revisión</option>
               <option value="Requiere atención">Requiere atención</option>
               <option value="Listo / Archivado">Listo / Archivado</option>
             </select>
           </div>
+
           <div class="sm:col-span-2">
-            <label for="docNotes" class="block text-xs font-semibold text-slate-700 mb-1">Notas / Observaciones</label>
-            <input type="text" id="docNotes" placeholder="Ej: Revisar condiciones de renovación" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+            <label for="docNotes" class="block text-xs font-semibold text-stepo mb-1">Notas / Observaciones</label>
+            <input type="text" id="docNotes" placeholder="Ej: Revisar condiciones de renovación" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
           </div>
         </div>
-        <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-100">
-          <button type="button" id="cancelModalBtn" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Cancelar</button>
-          <button type="submit" class="px-5 py-2 text-sm font-medium bg-stepo hover:bg-stepo-dark text-white rounded-xl cursor-pointer">Guardar documento</button>
+
+        <div class="pt-3 flex items-center justify-end gap-3 border-t border-stepo-line">
+          <button type="button" id="cancelModalBtn" class="px-4 py-2 text-sm font-medium text-stepo-muted hover:bg-stepo-bg rounded-xl transition-colors cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2 text-sm font-medium bg-stepo hover:bg-stepo-dark text-white rounded-xl transition-colors shadow-sm cursor-pointer">
+            Guardar documento
+          </button>
         </div>
       </form>
     </div>
   </div>
 
+  <!-- Lógica de la aplicación -->
   <script>
     const REF_DATE = new Date('2026-12-28T00:00:00');
+
     let documents = [
-      { id: 'DOC-001', category: 'Factura recibida', concept: 'Iberdrola - Luz Noviembre', amount: 120.50, dueDate: '2026-12-30', status: 'Pendiente', notes: 'Revisar cargo' },
-      { id: 'DOC-002', category: 'Contrato', concept: 'Alquiler Oficina 2027', amount: 650.00, dueDate: '2027-01-05', status: 'Requiere atención', notes: 'Falta firma del arrendador' },
-      { id: 'DOC-003', category: 'Factura emitida', concept: 'Cliente Alpha - Consultoría', amount: 980.00, dueDate: '2027-01-20', status: 'Listo / Archivado', notes: 'Enviada y archivada' },
-      { id: 'DOC-004', category: 'Subvención/Trámite', concept: 'Ayuda Digitalización Pyme', amount: 0.00, dueDate: '2027-01-10', status: 'En revisión', notes: 'Esperando confirmación de registro' },
-      { id: 'DOC-005', category: 'Nómina/RRHH', concept: 'Nómina Diciembre', amount: 1450.00, dueDate: '2027-01-02', status: 'Pendiente', notes: 'Pendiente de validar importe' }
+      { id: 'DOC-001', dateIn: '2026-12-15', category: 'Factura recibida', concept: 'Iberdrola - Luz Noviembre', amount: 120.50, dueDate: '2026-12-30', status: 'Pendiente', notes: 'Revisar cargo' },
+      { id: 'DOC-002', dateIn: '2026-12-18', category: 'Contrato', concept: 'Alquiler Oficina 2027', amount: 650.00, dueDate: '2027-01-05', status: 'Requiere atención', notes: 'Falta firma del arrendador' },
+      { id: 'DOC-003', dateIn: '2026-12-20', category: 'Factura emitida', concept: 'Cliente Alpha - Consultoría', amount: 980.00, dueDate: '2027-01-20', status: 'Listo / Archivado', notes: 'Enviada y archivada' },
+      { id: 'DOC-004', dateIn: '2026-12-22', category: 'Subvención/Trámite', concept: 'Ayuda Digitalización Pyme', amount: 0.00, dueDate: '2027-01-10', status: 'En revisión', notes: 'Esperando confirmación de registro' },
+      { id: 'DOC-005', dateIn: '2026-12-27', category: 'Nómina/RRHH', concept: 'Nómina Diciembre', amount: 1450.00, dueDate: '2027-01-02', status: 'Pendiente', notes: 'Pendiente de validar importe' }
     ];
 
     const statusStyles = {
-      'Pendiente': { badge: 'bg-amber-50 text-amber-700 border-amber-200', chart: '#f59e0b' },
-      'En revisión': { badge: 'bg-sky-50 text-sky-700 border-sky-200', chart: '#38bdf8' },
-      'Requiere atención': { badge: 'bg-rose-50 text-rose-700 border-rose-200', chart: '#f43f5e' },
-      'Listo / Archivado': { badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', chart: '#10b981' }
+      'Pendiente': { badge: 'bg-amber-50 text-amber-800 border-amber-200', chart: '#d4a359' },
+      'En revisión': { badge: 'bg-[#f5efe8] text-[#7c5f3f] border-[#e4d5c3]', chart: '#9b7a54' },
+      'Requiere atención': { badge: 'bg-rose-50 text-rose-700 border-rose-200', chart: '#c05656' },
+      'Listo / Archivado': { badge: 'bg-stepo-light text-stepo border-[#cbd8d2]', chart: '#1d352e' }
     };
 
     let statusChartInstance = null;
     let categoryChartInstance = null;
 
     function getDaysRemaining(dueDateStr) {
-      return Math.round((new Date(dueDateStr + 'T00:00:00') - REF_DATE) / 86400000);
+      const due = new Date(dueDateStr + 'T00:00:00');
+      return Math.round((due - REF_DATE) / (1000 * 60 * 60 * 24));
     }
 
     function formatDateES(dateStr) {
@@ -375,30 +384,42 @@ render();
       const cat = document.getElementById('filterCategory').value;
       const status = document.getElementById('filterStatus').value;
       const search = document.getElementById('searchInput').value.trim().toLowerCase();
-      return documents.filter(doc =>
-        (cat === 'Todas' || doc.category === cat) &&
-        (status === 'Todos' || doc.status === status) &&
-        (!search || doc.id.toLowerCase().includes(search) || doc.concept.toLowerCase().includes(search) || (doc.notes || '').toLowerCase().includes(search) || doc.category.toLowerCase().includes(search))
-      );
+
+      return documents.filter(doc => {
+        const matchCat = cat === 'Todas' || doc.category === cat;
+        const matchStatus = status === 'Todos' || doc.status === status;
+        const matchSearch = !search ||
+          doc.id.toLowerCase().includes(search) ||
+          doc.concept.toLowerCase().includes(search) ||
+          doc.notes.toLowerCase().includes(search) ||
+          doc.category.toLowerCase().includes(search);
+        return matchCat && matchStatus && matchSearch;
+      });
     }
 
     function updateKPIs(filtered) {
+      const total = filtered.length;
+      const pendingOrReview = filtered.filter(d => d.status === 'Pendiente' || d.status === 'En revisión').length;
       const attention = filtered.filter(d => d.status === 'Requiere atención').length;
-      document.getElementById('kpiTotal').textContent = filtered.length;
-      document.getElementById('kpiPending').textContent = filtered.filter(d => d.status === 'Pendiente' || d.status === 'En revisión').length;
-      document.getElementById('kpiAttention').textContent = attention;
-      document.getElementById('kpiUpcoming').textContent = filtered.filter(d => {
+      const upcoming = filtered.filter(d => {
         const days = getDaysRemaining(d.dueDate);
         return days >= 0 && days <= 15 && d.status !== 'Listo / Archivado';
       }).length;
 
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiPending').textContent = pendingOrReview;
+      document.getElementById('kpiAttention').textContent = attention;
+      document.getElementById('kpiUpcoming').textContent = upcoming;
+
       const attCard = document.getElementById('kpiAttentionCard');
       const attSub = document.getElementById('kpiAttentionSub');
       if (attention > 0) {
-        attCard.className = 'bg-rose-50/70 rounded-2xl p-5 shadow-sm border border-rose-200 flex items-start justify-between transition-colors';
+        attCard.classList.remove('bg-white', 'border-stepo-line');
+        attCard.classList.add('bg-rose-50/60', 'border-rose-200');
         attSub.textContent = '¡Acción humana necesaria!';
       } else {
-        attCard.className = 'bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between transition-colors';
+        attCard.classList.add('bg-white', 'border-stepo-line');
+        attCard.classList.remove('bg-rose-50/60', 'border-rose-200');
         attSub.textContent = 'Todo bajo control';
       }
     }
@@ -411,33 +432,44 @@ render();
       if (filtered.length === 0) {
         emptyState.classList.remove('hidden');
         return;
+      } else {
+        emptyState.classList.add('hidden');
       }
-      emptyState.classList.add('hidden');
 
       filtered.forEach(doc => {
         const days = getDaysRemaining(doc.dueDate);
-        let daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-50 text-slate-600">${days} días</span>`;
-        if (doc.status === 'Listo / Archivado') daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-500">Completado</span>`;
-        else if (days < 0) daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-100 text-rose-700">Vencido (${Math.abs(days)}d)</span>`;
-        else if (days <= 5) daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-600">${days} días</span>`;
-        else if (days <= 15) daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-700">${days} días</span>`;
+        let daysBadge = '';
+        if (doc.status === 'Listo / Archivado') {
+          daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-stepo-bg text-stepo-muted">Completado</span>`;
+        } else if (days < 0) {
+          daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-100 text-rose-700">Vencido (${Math.abs(days)}d)</span>`;
+        } else if (days <= 5) {
+          daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700">${days} días</span>`;
+        } else if (days <= 15) {
+          daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-800">${days} días</span>`;
+        } else {
+          daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-stepo-bg text-stepo-muted">${days} días</span>`;
+        }
 
-        const styleClass = statusStyles[doc.status]?.badge || 'bg-slate-100 text-slate-700';
+        const styleClass = statusStyles[doc.status]?.badge || 'bg-stepo-bg text-stepo';
         const tr = document.createElement('tr');
-        tr.className = 'hover:bg-slate-50/70 transition-colors';
+        tr.className = 'hover:bg-stepo-bg/50 transition-colors';
         tr.innerHTML = `
           <td class="py-3.5 px-4 font-mono text-xs font-semibold text-stepo whitespace-nowrap">${doc.id}</td>
           <td class="py-3.5 px-4 font-medium text-slate-900 min-w-[180px]">${doc.concept}</td>
-          <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${doc.category}</td>
+          <td class="py-3.5 px-4 text-stepo-muted whitespace-nowrap">${doc.category}</td>
           <td class="py-3.5 px-4 text-right font-medium text-slate-800 whitespace-nowrap">${formatCurrency(doc.amount)}</td>
-          <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${formatDateES(doc.dueDate)}</td>
+          <td class="py-3.5 px-4 text-stepo-muted whitespace-nowrap">${formatDateES(doc.dueDate)}</td>
           <td class="py-3.5 px-4 text-center whitespace-nowrap">${daysBadge}</td>
           <td class="py-3.5 px-4 whitespace-nowrap">
-            <select onchange="changeDocStatus('${doc.id}', this.value)" class="text-xs font-medium rounded-full px-3 py-1 border cursor-pointer ${styleClass}">
-              ${Object.keys(statusStyles).map(s => `<option value="${s}" ${doc.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            <select onchange="changeDocStatus('${doc.id}', this.value)" class="text-xs font-medium rounded-full px-3 py-1 border focus:outline-none focus:ring-2 focus:ring-stepo/20 cursor-pointer transition-colors ${styleClass}">
+              <option value="Pendiente" ${doc.status === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+              <option value="En revisión" ${doc.status === 'En revisión' ? 'selected' : ''}>En revisión</option>
+              <option value="Requiere atención" ${doc.status === 'Requiere atención' ? 'selected' : ''}>Requiere atención</option>
+              <option value="Listo / Archivado" ${doc.status === 'Listo / Archivado' ? 'selected' : ''}>Listo / Archivado</option>
             </select>
           </td>
-          <td class="py-3.5 px-4 text-xs text-slate-500 min-w-[160px]">${doc.notes || '-'}</td>
+          <td class="py-3.5 px-4 text-xs text-stepo-muted min-w-[160px]">${doc.notes || '-'}</td>
         `;
         tbody.appendChild(tr);
       });
@@ -445,13 +477,17 @@ render();
 
     window.changeDocStatus = function(id, newStatus) {
       const doc = documents.find(d => d.id === id);
-      if (doc) { doc.status = newStatus; renderDashboard(); }
+      if (doc) {
+        doc.status = newStatus;
+        renderDashboard();
+      }
     };
 
     function updateCharts(filtered) {
-      if (typeof Chart === 'undefined') return;
-      const statuses = Object.keys(statusStyles);
+      const statuses = ['Pendiente', 'En revisión', 'Requiere atención', 'Listo / Archivado'];
       const statusCounts = statuses.map(s => filtered.filter(d => d.status === s).length);
+      const statusColors = statuses.map(s => statusStyles[s].chart);
+
       const ctxStatus = document.getElementById('statusChart').getContext('2d');
       if (statusChartInstance) {
         statusChartInstance.data.datasets[0].data = statusCounts;
@@ -459,13 +495,38 @@ render();
       } else {
         statusChartInstance = new Chart(ctxStatus, {
           type: 'doughnut',
-          data: { labels: statuses, datasets: [{ data: statusCounts, backgroundColor: statuses.map(s => statusStyles[s].chart), borderWidth: 2, borderColor: '#ffffff' }] },
-          options: { responsive: true, maintainAspectRatio: false, cutout: '66%', plugins: { legend: { position: 'bottom' } } }
+          data: {
+            labels: statuses,
+            datasets: [{
+              data: statusCounts,
+              backgroundColor: statusColors,
+              borderWidth: 2,
+              borderColor: '#ffffff',
+              hoverOffset: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '66%',
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { padding: 16, usePointStyle: true, pointStyle: 'circle', font: { family: 'Inter', size: 12 } }
+              },
+              tooltip: {
+                callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw} doc(s)` }
+              }
+            }
+          }
         });
       }
 
       const categories = ['Factura recibida', 'Factura emitida', 'Contrato', 'Subvención/Trámite', 'Nómina/RRHH'];
-      const catAmounts = categories.map(cat => filtered.filter(d => d.category === cat).reduce((sum, item) => sum + Number(item.amount || 0), 0));
+      const catAmounts = categories.map(cat =>
+        filtered.filter(d => d.category === cat).reduce((sum, item) => sum + Number(item.amount || 0), 0)
+      );
+
       const ctxCat = document.getElementById('categoryChart').getContext('2d');
       if (categoryChartInstance) {
         categoryChartInstance.data.datasets[0].data = catAmounts;
@@ -473,8 +534,36 @@ render();
       } else {
         categoryChartInstance = new Chart(ctxCat, {
           type: 'bar',
-          data: { labels: categories, datasets: [{ label: 'Importe (€)', data: catAmounts, backgroundColor: '#37618e', borderRadius: 8 }] },
-          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+          data: {
+            labels: categories,
+            datasets: [{
+              label: 'Importe (€)',
+              data: catAmounts,
+              backgroundColor: '#1d352e',
+              hoverBackgroundColor: '#9b7a54',
+              borderRadius: 8,
+              barPercentage: 0.55
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: { callbacks: { label: ctx => ' ' + formatCurrency(ctx.raw) } }
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                grid: { color: '#f0eee7' },
+                ticks: { font: { family: 'Inter', size: 11 }, callback: value => value + ' €' }
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { family: 'Inter', size: 11 } }
+              }
+            }
+          }
         });
       }
     }
@@ -497,15 +586,19 @@ render();
     });
 
     const modal = document.getElementById('addDocModal');
-    document.getElementById('openModalBtn').addEventListener('click', () => modal.classList.remove('hidden'));
-    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
-    document.getElementById('cancelModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
-    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+    const toggleModal = show => modal.classList.toggle('hidden', !show);
 
-    document.getElementById('newDocForm').addEventListener('submit', (e) => {
+    document.getElementById('openModalBtn').addEventListener('click', () => toggleModal(true));
+    document.getElementById('closeModalBtn').addEventListener('click', () => toggleModal(false));
+    document.getElementById('cancelModalBtn').addEventListener('click', () => toggleModal(false));
+    modal.addEventListener('click', e => { if (e.target === modal) toggleModal(false); });
+
+    document.getElementById('newDocForm').addEventListener('submit', e => {
       e.preventDefault();
+      const newId = `DOC-${String(documents.length + 1).padStart(3, '0')}`;
       documents.unshift({
-        id: `DOC-${String(documents.length + 1).padStart(3, '0')}`,
+        id: newId,
+        dateIn: '2026-12-28',
         category: document.getElementById('docCategory').value,
         concept: document.getElementById('docConcept').value.trim(),
         amount: parseFloat(document.getElementById('docAmount').value) || 0,
@@ -516,14 +609,14 @@ render();
       e.target.reset();
       document.getElementById('docAmount').value = '0.00';
       document.getElementById('docDueDate').value = '2027-01-08';
-      modal.classList.add('hidden');
+      toggleModal(false);
       renderDashboard();
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
-      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+    window.onload = function() {
+      lucide.createIcons();
       renderDashboard();
-    });
+    };
   </script>
 </body>
 </html>
