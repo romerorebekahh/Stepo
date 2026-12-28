@@ -1,372 +1,403 @@
-<!doctype html>
-<html lang="es">
+<<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="STEPo es un equipo de gestión estratégica, orden documental y apoyo administrativo profesional para empresas y proyectos.">
-<meta name="theme-color" content="#20372e">
-<title>STEPo | Gestión, estrategia y orden documental</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --green:#20372e;
-  --green2:#2f4e42;
-  --ink:#18201c;
-  --muted:#5c6862;
-  --bg:#f6f7f6;
-  --surface:#ffffff;
-  --soft:#eef2f0;
-  --line:#e2e8e5;
-  --accent:#9b7e5c;
-  --max:1140px;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.6 "Inter",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
-h1,h2,h3,.brand{font-family:"Plus Jakarta Sans","Inter",sans-serif;letter-spacing:-.03em}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>stepo — Orden documental y secretaría virtual con criterio humano</title>
+  <meta name="description" content="STEPo (Stepo Gestión): orden documental, organización administrativa y secretaría virtual con supervisión humana. No es gestoría fiscal, contable ni legal." />
 
-/* Header */
-header{position:sticky;top:0;z-index:20;background:rgba(246,247,246,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.35rem;color:var(--green)}
-.brand-dot{width:10px;height:10px;border-radius:999px;background:var(--accent)}
-.links{display:flex;gap:28px;font-size:.9rem;color:var(--muted);font-weight:500}
-.links a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;background:var(--green);color:#fff;font-weight:600;font-size:.9rem;border:1px solid var(--green);cursor:pointer;transition:.18s ease}
-.btn:hover{background:var(--green2);transform:translateY(-1px)}
-.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
-.btn-ghost:hover{background:var(--soft);transform:none}
-.btn-light{background:#fff;color:var(--green);border-color:#fff}
-.btn-light:hover{background:var(--soft)}
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-/* Hero */
-.hero{padding:64px 0 48px}
-.hero-card{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:48px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;box-shadow:0 20px 50px rgba(24,32,28,.04)}
-.tag{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--soft);color:var(--green);font-size:.78rem;font-weight:600}
-.hero h1{font-size:clamp(2.3rem,4.6vw,3.9rem);line-height:1.06;margin:18px 0 16px;color:var(--ink)}
-.hero p{color:var(--muted);font-size:1.05rem;margin:0 0 28px;max-width:540px}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
-.hero-visual{position:relative;border-radius:22px;overflow:hidden;min-height:380px;background:var(--green)}
-.hero-visual img{width:100%;height:100%;object-fit:cover;display:block;opacity:.88}
-.hero-float{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.7);border-radius:16px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.hero-float strong{display:block;font-size:.9rem;color:var(--ink)}
-.hero-float span{font-size:.8rem;color:var(--muted)}
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --ink-green: #1d352e;
+      --earth: #9b7a54;
+      --text: #222b28;
+      --muted: #5a6561;
+      --line: #e2dfd7;
+      --soft-green: #edf2ef;
+    }
 
-/* Strip */
-.strip{padding:10px 0 56px}
-.strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.strip-item{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 20px}
-.strip-item b{display:block;font-size:.85rem;color:var(--green);margin-bottom:4px}
-.strip-item span{font-size:.86rem;color:var(--muted)}
+    * { box-sizing: border-box; }
 
-/* Sections */
-section{padding:64px 0}
-.head{max-width:640px;margin-bottom:32px}
-.head .kicker{font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-.head h2{font-size:clamp(1.85rem,3.4vw,2.75rem);line-height:1.12;margin:8px 0 10px}
-.head p{margin:0;color:var(--muted)}
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
 
-/* Services */
-.services-box{background:var(--green);color:#fff;border-radius:28px;padding:48px}
-.services-box .head h2{color:#fff}
-.services-box .head p{color:#c9d6d0}
-.services-box .head .kicker{color:#dfc8ab}
-.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.s-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:24px}
-.s-card .num{font-size:.75rem;font-weight:700;color:#dfc8ab;letter-spacing:.08em}
-.s-card h3{font-size:1.15rem;margin:10px 0 8px;color:#fff}
-.s-card p{margin:0 0 14px;font-size:.9rem;color:#d6e0db}
-.s-card ul{list-style:none;padding:0;margin:0;display:grid;gap:6px;font-size:.83rem;color:#eef4f1}
-.s-card li::before{content:"· ";color:#dfc8ab;font-weight:700}
+    a { color: inherit; text-decoration: none; }
 
-/* Steps */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.step{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
-.step span{display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--soft);color:var(--green);font-weight:700;font-size:.85rem;align-items:center;justify-content:center;margin-bottom:14px}
-.step h3{font-size:1.05rem;margin:0 0 6px}
-.step p{margin:0;font-size:.88rem;color:var(--muted)}
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-/* Pricing */
-.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
-.p-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column}
-.p-card.featured{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 20px 44px rgba(32,55,46,.16)}
-.p-badge{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
-.p-card.featured .p-badge{color:#dfc8ab}
-.p-card h3{font-size:1.35rem;margin:10px 0 6px}
-.price{font-family:"Plus Jakarta Sans",sans-serif;font-size:2rem;font-weight:800;letter-spacing:-.03em;margin:6px 0 12px}
-.price small{font-family:"Inter",sans-serif;font-size:.85rem;font-weight:500;color:var(--muted)}
-.p-card.featured .price small{color:#c9d6d0}
-.p-card p{margin:0 0 18px;font-size:.9rem;color:var(--muted)}
-.p-card.featured p{color:#d6e0db}
-.p-card ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:9px;font-size:.86rem;flex:1}
-.p-card li::before{content:"✓ ";color:var(--accent);font-weight:700}
-.p-card.featured li::before{color:#dfc8ab}
-.scope-note{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 20px;font-size:.86rem;color:var(--muted)}
+    /* Cabecera */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(246, 245, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
 
-/* Team + Contact */
-.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:start}
-.box{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:32px}
-.box h2{font-size:1.65rem;margin:8px 0 12px}
-.box p{color:var(--muted);font-size:.94rem;margin:0 0 12px}
-.team-list{display:grid;gap:12px;margin-top:18px}
-.team-role{padding:14px 16px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
-.team-role strong{display:block;font-size:.9rem;color:var(--green)}
-.team-role span{font-size:.84rem;color:var(--muted)}
-form{display:grid;gap:14px}
-label{display:grid;gap:6px;font-size:.84rem;font-weight:600;color:var(--ink)}
-input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font:.92rem "Inter",sans-serif;color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);background:#fff}
-textarea{min-height:105px;resize:vertical}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;font-weight:400;color:var(--muted)}
-.check input{width:auto;margin-top:3px;accent-color:var(--green)}
-.note{font-size:.78rem;color:var(--muted)}
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 16px;
+    }
 
-/* Footer */
-footer{margin-top:48px;background:var(--green);color:#d6e0db;padding:32px 0;font-size:.86rem}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--ink-green);
+    }
 
-@media(max-width:940px){
-  .hero-card,.split{grid-template-columns:1fr}
-  .grid-3,.steps,.pricing,.strip-grid{grid-template-columns:1fr}
-  .links{display:none}
-}
-@media(max-width:560px){
-  .wrap{width:calc(100% - 32px)}
-  .hero-card,.services-box,.box{padding:24px}
-}
-</style>
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background-color: var(--earth);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--ink-green); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--ink-green);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background-color: #142621; }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink-green);
+      border-color: var(--line);
+    }
+
+    .btn-secondary:hover { background-color: var(--soft-green); }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 64px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--soft-green);
+      color: var(--ink-green);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink-green);
+      max-width: 18ch;
+    }
+
+    .hero p {
+      margin: 0 0 28px;
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Secciones */
+    section { padding: 56px 0; }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      color: var(--ink-green);
+    }
+
+    .section-lead {
+      margin: 0 0 32px;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--ink-green);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .notice {
+      margin-top: 24px;
+      padding: 16px 20px;
+      border-radius: 12px;
+      background-color: var(--soft-green);
+      border-left: 4px solid var(--earth);
+      color: var(--ink-green);
+      font-size: 0.95rem;
+    }
+
+    /* Contacto */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-green);
+      margin-bottom: 6px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: #fcfcfb;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid rgba(29, 53, 46, 0.2);
+      border-color: var(--ink-green);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links { display: none; }
+      .contact-box { grid-template-columns: 1fr; padding: 24px; }
+    }
+  </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#"><span class="brand-dot"></span>stepo</a>
-    <nav class="links">
-      <a href="#servicios">Enfoque</a>
-      <a href="#como">Proceso</a>
-      <a href="#tarifas">Packs</a>
-      <a href="#contacto">Alta</a>
-    </nav>
-    <a class="btn" href="#contacto">Solicitar alta</a>
-  </div>
-</header>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="stepo inicio">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>stepo</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn btn-primary" href="#contacto">Solicitar puesta a punto</a>
+    </div>
+  </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-card">
-        <div>
-          <span class="tag">Gestión estratégica · Orden documental</span>
-          <h1>Orden real para tu operativa diaria.</h1>
-          <p>En STEPo somos un equipo especializado en gestión estratégica, arquitectura documental y secretaría profesional con criterio humano, trazabilidad y foco en lo que hace avanzar tu negocio.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#tarifas">Ver packs de inicio</a>
-            <a class="btn btn-ghost" href="#contacto">Hablar con el equipo</a>
-          </div>
+  <main id="inicio">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="brand-dot" style="width:8px;height:8px;" aria-hidden="true"></span>
+          <span>Orden documental · Secretaría virtual</span>
         </div>
-        <div class="hero-visual">
-          <img src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1400&q=80" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1400&q=80'" alt="Entorno de trabajo limpio y organizado">
-          <div class="hero-float">
-            <div>
-              <strong>Puesta a punto en días</strong>
-              <span>Drive · Registro · Supervisión humana</span>
+        <h1>Tus documentos en orden, con criterio humano.</h1>
+        <p>
+          En <strong>STEPo</strong> ordenamos carpetas, facturas, contratos y expedientes en Google Drive con seguimiento claro y revisión humana directa, listos para tu día a día y para tu gestoría.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contacto">Hablar por correo</a>
+          <a class="btn btn-secondary" href="mailto:stepogestion@gmail.com">stepogestion@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="container">
+        <h2>Qué resolvemos</h2>
+        <p class="section-lead">Un sistema sencillo y sin fricciones para dejar atrás los PDFs sueltos y los vencimientos olvidados.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Estructura en Google Drive</h3>
+            <p>Buzón de entrada, facturación por trimestres, contratos, subvenciones y archivo histórico bajo una nomenclatura uniforme.</p>
+          </article>
+          <article class="card">
+            <h3>Panel de control y alertas</h3>
+            <p>Registro centralizado con estados (<em>Pendiente</em>, <em>En revisión</em>, <em>Requiere atención</em>, <em>Listo / Archivado</em>) y fechas límite.</p>
+          </article>
+          <article class="card">
+            <h3>Secretaría virtual humana</h3>
+            <p>Apoyo administrativo y supervisión directa para validar que cada archivo esté completo antes de archivar o transferir.</p>
+          </article>
+        </div>
+
+        <div class="notice">
+          <strong>Alcance claro:</strong> STEPo ofrece orden documental, organización administrativa y secretaría virtual con criterio humano. No sustituye a una gestoría fiscal, contable ni legal.
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona">
+      <div class="container">
+        <h2>Cómo funciona</h2>
+        <p class="section-lead">Tres pasos para pasar de la dispersión al control operativo.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>1. Vuelcas lo pendiente</h3>
+            <p>Subes tus documentos sueltos a la carpeta compartida o nos escribes con tu situación actual.</p>
+          </article>
+          <article class="card">
+            <h3>2. Clasificamos y enlazamos</h3>
+            <p>Renombramos, ordenamos por carpetas y conectamos el registro con revisión humana.</p>
+          </article>
+          <article class="card">
+            <h3>3. Entrega y seguimiento</h3>
+            <p>Recibes tu sistema listo para usar y con revisiones periódicas según lo acordado.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <div class="container">
+        <h2>Contacto</h2>
+        <p class="section-lead">Escríbenos para iniciar tu Pack de Puesta a Punto o resolver cualquier consulta.</p>
+
+        <div class="contact-box">
+          <div>
+            <h3>Canal directo</h3>
+            <p style="color:var(--muted);margin-top:6px;">
+              Correo oficial: <a href="mailto:stepogestion@gmail.com" style="color:var(--ink-green);font-weight:600;">stepogestion@gmail.com</a>
+            </p>
+            <p style="color:var(--muted);margin-top:12px;font-size:0.95rem;">
+              Al enviar el formulario recibirás acuse de recibo automático y revisaremos tu solicitud con supervisión humana.
+            </p>
+          </div>
+
+          <form action="https://formsubmit.co/stepogestion@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nueva consulta desde STEPo Web" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+
+            <div class="form-group">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre o empresa" />
             </div>
-            <a class="btn btn-ghost" style="padding:8px 14px;font-size:.82rem" href="#tarifas">Desde 95 €</a>
-          </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" required placeholder="tu@correo.com" />
+            </div>
+            <div class="form-group">
+              <label for="mensaje">¿En qué te ayudamos?</label>
+              <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Cuéntanos brevemente cómo tienes tus documentos ahora..."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%;">Enviar consulta</button>
+          </form>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
-  <div class="strip">
-    <div class="wrap strip-grid">
-      <div class="strip-item"><b>Sin fricción técnica</b><span>Os entregamos un sistema claro que el equipo sabe usar desde el primer día.</span></div>
-      <div class="strip-item"><b>Criterio humano en cada cierre</b><span>Revisión directa de estados, vencimientos y documentación pendiente.</span></div>
-      <div class="strip-item"><b>Alcance transparente</b><span>Enfoque en gestión y orden; sin invadir vuestra asesoría fiscal o contable.</span></div>
-    </div>
-  </div>
-
-  <section id="servicios">
-    <div class="wrap">
-      <div class="services-box">
-        <div class="head">
-          <span class="kicker">Áreas de gestión</span>
-          <h2>Qué ordenamos y sostenemos.</h2>
-          <p>Combinamos arquitectura documental, seguimiento y secretaría operativa según el momento de cada proyecto.</p>
-        </div>
-        <div class="grid-3">
-          <article class="s-card">
-            <span class="num">01</span>
-            <h3>Arquitectura documental</h3>
-            <p>Carpetas, nombrado y control de vencimientos sin duplicados.</p>
-            <ul><li>Buzón de entrada unificado</li><li>Registro con alertas</li><li>Archivo listo para cierre</li></ul>
-          </article>
-          <article class="s-card">
-            <span class="num">02</span>
-            <h3>Gestión y estrategia</h3>
-            <p>Priorización de hitos, coordinación de agendas y seguimiento.</p>
-            <ul><li>Agenda y convocatorias</li><li>Seguimiento de pendientes</li><li>Soporte a dirección</li></ul>
-          </article>
-          <article class="s-card">
-            <span class="num">03</span>
-            <h3>Comunicación y comercial</h3>
-            <p>Continuidad en correo, propuestas y registros de clientes.</p>
-            <ul><li>Clasificación de bandeja</li><li>Borradores bajo pauta</li><li>Actualización de CRM</li></ul>
-          </article>
-        </div>
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong style="color:var(--ink-green);">STEPo | Gestión y Estrategia</strong> ·
+        <a href="mailto:stepogestion@gmail.com">stepogestion@gmail.com</a>
+      </div>
+      <div>
+        <a href="https://stepogestion.netlify.app/" target="_blank" rel="noopener noreferrer">stepogestion.netlify.app</a>
       </div>
     </div>
-  </section>
-
-  <section id="como">
-    <div class="wrap">
-      <div class="head">
-        <span class="kicker">Proceso</span>
-        <h2>De la dispersión al control en 4 pasos.</h2>
-      </div>
-      <div class="steps">
-        <div class="step"><span>1</span><h3>Diagnóstico</h3><p>Revisamos dónde se acumula el caos y qué plazos pesan más.</p></div>
-        <div class="step"><span>2</span><h3>Diseño</h3><p>Montamos carpetas, registro y reglas adaptadas a tu actividad.</p></div>
-        <div class="step"><span>3</span><h3>Activación</h3><p>Recibes tu entorno listo, guía de uso y revisión humana.</p></div>
-        <div class="step"><span>4</span><h3>Seguimiento</h3><p>Ajustamos cadencia y prioridades según evolucione el mes.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="tarifas">
-    <div class="wrap">
-      <div class="head">
-        <span class="kicker">Packs y tarifas</span>
-        <h2>Empieza hoy con un alcance cerrado.</h2>
-        <p>Opciones pensadas para generar orden rápido y sostenerlo sin permanencias.</p>
-      </div>
-      <div class="pricing">
-        <article class="p-card">
-          <span class="p-badge">Entrada rápida</span>
-          <h3>Diagnóstico + Orden Exprés</h3>
-          <div class="price">95 €–145 € <small>/ pago único</small></div>
-          <p>Ideal para desatascar una carpeta o probar el método.</p>
-          <ul>
-            <li>Auditoría de estructura actual</li>
-            <li>Orden de bloque inicial (hasta 50 docs)</li>
-            <li>Hoja base de seguimiento</li>
-            <li>Descontable en Pack Puesta a Punto</li>
-          </ul>
-          <a class="btn btn-ghost pack-btn" href="#contacto" data-pack="Diagnóstico + Orden Exprés (95 €–145 €)">Solicitar Diagnóstico</a>
-        </article>
-
-        <article class="p-card featured">
-          <span class="p-badge">Más elegido</span>
-          <h3>Pack Puesta a Punto</h3>
-          <div class="price">190 €–390 € <small>/ pago único</small></div>
-          <p>Sistema documental completo y listo para operar.</p>
-          <ul>
-            <li>Estructura privada en Google Drive</li>
-            <li>Panel de control con vencimientos</li>
-            <li>Guía de bienvenida y nomenclatura</li>
-            <li>Revisión humana final incluida</li>
-          </ul>
-          <a class="btn btn-light pack-btn" href="#contacto" data-pack="Pack Puesta a Punto (190 €–390 €)">Reservar Puesta a Punto</a>
-        </article>
-
-        <article class="p-card">
-          <span class="p-badge">Continuidad</span>
-          <h3>Mantenimiento mensual</h3>
-          <div class="price">95 €–180 € <small>/ mes</small></div>
-          <p>Para que el orden no vuelva a romperse a las dos semanas.</p>
-          <ul>
-            <li>Revisión periódica de buzón y estados</li>
-            <li>Control de vencimientos y registros</li>
-            <li>Secretaría operativa acordada</li>
-            <li>Sin permanencia, ajustable al mes</li>
-          </ul>
-          <a class="btn btn-ghost pack-btn" href="#contacto" data-pack="Mantenimiento / Secretaría mensual (95 €–180 €/mes)">Consultar mensualidad</a>
-        </article>
-      </div>
-      <div class="scope-note">
-        <strong>Alcance:</strong> Importes orientativos antes de impuestos según volumen. STEPo presta servicios de orden documental, gestión estratégica y secretaría profesional con supervisión humana (no asesoría fiscal, contable ni legal).
-      </div>
-    </div>
-  </section>
-
-  <section id="contacto">
-    <div class="wrap split">
-      <div class="box">
-        <span class="kicker" style="color:var(--accent);font-size:.76rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Nuestro equipo</span>
-        <h2>Un equipo coordinado detrás de cada proceso.</h2>
-        <p>Trabajamos con criterios compartidos de orden, confidencialidad y trazabilidad para sostener la operativa de cada cliente sin perder el trato humano.</p>
-        <div class="team-list">
-          <div class="team-role"><strong>Dirección y estrategia</strong><span>Definición de prioridades, alcance y revisión de cierres.</span></div>
-          <div class="team-role"><strong>Gestión documental</strong><span>Organización de repositorios, nomenclatura y control de vencimientos.</span></div>
-          <div class="team-role"><strong>Soporte operativo y secretaría</strong><span>Agenda, comunicaciones y seguimiento continuo del día a día.</span></div>
-        </div>
-        <p style="margin-top:18px"><strong>Correo:</strong> <a href="mailto:romerorebekahh@gmail.com" style="color:var(--green);font-weight:600">romerorebekahh@gmail.com</a></p>
-        <p class="note">Al enviar el formulario respondemos en menos de 24 h laborables con el encaje, el enlace de reserva/pago y el inicio.</p>
-      </div>
-
-      <div class="box">
-        <form id="contactForm" action="https://formsubmit.co/romerorebekahh@gmail.com" method="POST" target="hidden_iframe">
-          <input type="hidden" name="_subject" value="Nueva solicitud de alta desde STEPo">
-          <input type="hidden" name="_captcha" value="false">
-          <input type="hidden" name="_template" value="table">
-          <label>Nombre y apellidos<input name="nombre" required autocomplete="name" placeholder="Tu nombre"></label>
-          <label>Empresa o proyecto<input name="empresa" autocomplete="organization" placeholder="Nombre de la empresa"></label>
-          <label>Correo electrónico<input type="email" name="email" required autocomplete="email" placeholder="nombre@empresa.com"></label>
-          <label>Pack de interés
-            <select id="packSelect" name="pack" required>
-              <option value="">Selecciona una opción</option>
-              <option value="Diagnóstico + Orden Exprés (95 €–145 €)">Diagnóstico + Orden Exprés (95 €–145 €)</option>
-              <option value="Pack Puesta a Punto (190 €–390 €)">Pack Puesta a Punto (190 €–390 €)</option>
-              <option value="Mantenimiento / Secretaría mensual (95 €–180 €/mes)">Mantenimiento / Secretaría mensual (95 €–180 €/mes)</option>
-              <option value="Consulta previa sin definir pack">Aún no lo tengo claro</option>
-            </select>
-          </label>
-          <label>Contexto breve<textarea name="mensaje" placeholder="Qué quieres ordenar, urgencias o volumen aproximado"></textarea></label>
-          <label class="check">
-            <input type="checkbox" name="alcance_y_privacidad" value="Aceptado" required>
-            <span>Acepto el alcance (orden documental y secretaría profesional, no gestoría fiscal/contable) y el contacto para responder.</span>
-          </label>
-          <button class="btn" id="submitBtn" type="submit">Solicitar alta</button>
-          <div class="note" id="formNote">Envío directo a romerorebekahh@gmail.com.</div>
-        </form>
-        <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <span><strong>stepo</strong> · Gestión, estrategia y orden documental</span>
-    <span>© <span id="year"></span> STEPo</span>
-  </div>
-</footer>
-
-<script>
-document.getElementById('year').textContent = new Date().getFullYear();
-document.querySelectorAll('.pack-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const sel = document.getElementById('packSelect');
-    const val = btn.getAttribute('data-pack');
-    if (sel && val) sel.value = val;
-  });
-});
-const form = document.getElementById('contactForm');
-const note = document.getElementById('formNote');
-const btn = document.getElementById('submitBtn');
-form.addEventListener('submit', () => {
-  btn.disabled = true;
-  btn.textContent = 'Enviado';
-  note.style.color = '#20372e';
-  note.style.fontWeight = '600';
-  note.textContent = '¡Gracias! Solicitud recibida. Te respondemos en menos de 24 h laborables.';
-  setTimeout(() => {
-    form.reset();
-    btn.disabled = false;
-    btn.textContent = 'Solicitar alta';
-  }, 1500);
-});
-</script>
+  </footer>
 </body>
 </html>
