@@ -1,622 +1,849 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>stepo — Panel de Control de Orden Documental</title>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Chart.js -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-          },
-          colors: {
-            stepo: {
-              DEFAULT: '#1d352e',   /* Verde bosque oscuro */
-              dark: '#142621',      /* Verde bosque hover */
-              light: '#edf2ef',     /* Verde suave de fondo/badges */
-              earth: '#9b7a54',     /* Marrón cálido / tierra (acento) */
-              bg: '#f6f5f0',        /* Blanco roto / marfil suave */
-              line: '#e2dfd7',      /* Borde neutro cálido */
-              muted: '#5a6561'      /* Texto secundario */
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>stepo — Control documental y cuadros de mando con criterio humano</title>
+  <meta name="description" content="STEPo: control documental, cuadros de mando a medida e inteligencia operativa con revisión humana. Visibilidad real sobre cobros, vencimientos y expedientes." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --ink-green: #1d352e;
+      --ink-green-dark: #142621;
+      --earth: #9b7a54;
+      --earth-soft: #f5efe8;
+      --text: #222b28;
+      --muted: #5a6561;
+      --line: #e2dfd7;
+      --soft-green: #edf2ef;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      background-color: #f6f5f0;
-      font-family: 'Inter', sans-serif;
-      color: #222b28;
+      margin: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
-    .custom-scrollbar::-webkit-scrollbar {
-      height: 6px;
-      width: 6px;
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .custom-scrollbar::-webkit-scrollbar-track {
-      background: #f0eee7;
-      border-radius: 4px;
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(246, 245, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
     }
-    .custom-scrollbar::-webkit-scrollbar-thumb {
-      background: #cbc6b8;
-      border-radius: 4px;
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 74px;
+      gap: 16px;
     }
-    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-      background: #a8a293;
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+      color: var(--ink-green);
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1); }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background-color: var(--earth);
+      display: inline-block;
+      flex-shrink: 0;
     }
-    .modal-animate {
-      animation: fadeIn 0.2s ease-out forwards;
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--ink-green); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--ink-green);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover { background-color: var(--ink-green-dark); }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--ink-green);
+      border-color: var(--line);
+    }
+
+    .btn-secondary:hover { background-color: var(--soft-green); }
+
+    .hero { padding: 56px 0 48px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--soft-green);
+      color: var(--ink-green);
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 18px;
+      border: 1px solid #d7e2dc;
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink-green);
+    }
+
+    .hero p {
+      margin: 0 0 28px;
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-media {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background-color: var(--earth-soft);
+      box-shadow: 0 12px 30px rgba(29, 53, 46, 0.06);
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-caption {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--ink-green);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    section { padding: 64px 0; }
+
+    .section-alt {
+      background-color: #fbfaf7;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--earth);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.55rem, 2.8vw, 2rem);
+      letter-spacing: -0.02em;
+      color: var(--ink-green);
+    }
+
+    .section-lead {
+      margin: 0 0 32px;
+      color: var(--muted);
+      max-width: 62ch;
+      font-size: 1.02rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--ink-green);
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .badge-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: var(--soft-green);
+      color: var(--ink-green);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .zen-split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .zen-img {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .zen-img img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .notice {
+      margin-top: 20px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background-color: var(--soft-green);
+      border-left: 4px solid var(--earth);
+      color: var(--ink-green);
+      font-size: 0.93rem;
+    }
+
+    .flow-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .flow-step {
+      background: var(--ink-green);
+      color: #ffffff;
+      border-radius: 14px;
+      padding: 18px 20px;
+    }
+
+    .flow-step span {
+      display: block;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #d8c2a6;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .flow-step strong { font-size: 1rem; font-weight: 600; }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--ink-green);
+      box-shadow: 0 12px 28px rgba(29, 53, 46, 0.08);
+    }
+
+    .price-badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--earth);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .price-amount {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink-green);
+      margin: 10px 0 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .price-old {
+      font-size: 0.88rem;
+      color: var(--muted);
+      text-decoration: line-through;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .price-list {
+      margin: 0 0 22px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .price-list li { margin-bottom: 6px; }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+      gap: 24px;
+    }
+
+    .faq-group {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .faq-group-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-green);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background-color: var(--earth);
+      flex-shrink: 0;
+    }
+
+    details {
+      border-bottom: 1px solid #efede7;
+      padding: 12px 0;
+    }
+
+    details:last-child { border-bottom: none; padding-bottom: 0; }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--ink-green);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: '+';
+      font-size: 1.1rem;
+      color: var(--earth);
+      font-weight: 500;
+      flex-shrink: 0;
+    }
+
+    details[open] summary::after { content: '−'; }
+
+    details p {
+      margin: 8px 0 0;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+    }
+
+    .form-group { margin-bottom: 16px; }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-green);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fcfcfb;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid rgba(29, 53, 46, 0.2);
+      border-color: var(--ink-green);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 32px 0;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero-grid, .zen-split, .flow-bar, .contact-box { grid-template-columns: 1fr; }
+      .faq-grid { grid-template-columns: 1fr; }
+      .contact-box { padding: 24px; }
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- Cabecera Superior -->
-  <header class="bg-white/95 backdrop-blur-sm border-b border-stepo-line sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <div class="flex items-center gap-4">
-        <a href="https://stepogestion.netlify.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 shrink-0" title="Ir a stepogestion.netlify.app">
-          <span class="w-3 h-3 rounded-full bg-stepo-earth inline-block"></span>
-          <span class="text-2xl font-bold tracking-tight text-stepo lowercase">stepo</span>
-        </a>
-        <div class="hidden sm:block h-6 w-px bg-stepo-line"></div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base sm:text-lg font-semibold text-stepo tracking-tight">Panel de Orden Documental</h1>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-stepo-light text-stepo border border-stepo-line">
-              DEMO
-            </span>
-          </div>
-          <p class="text-xs text-stepo-muted">Vista ejecutiva de control y vencimientos (Datos ficticios · Ref: 28/12/2026)</p>
-        </div>
-      </div>
-      <div class="flex items-center gap-3">
-        <button id="openModalBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-stepo hover:bg-stepo-dark text-white font-medium text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm cursor-pointer">
-          <i data-lucide="plus" class="w-4 h-4"></i>
-          <span>Nuevo documento</span>
-        </button>
-      </div>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="stepo inicio">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>stepo</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#propuesta">Cuadros de mando</a>
+        <a href="#laboratorio">Laboratorio</a>
+        <a href="#precios">Precios</a>
+        <a href="#faq">Preguntas frecuentes</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="btn btn-primary" href="#contacto">Solicitar diagnóstico</a>
     </div>
   </header>
 
-  <!-- Contenido Principal -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-
-    <!-- Barra de Filtros Rápidos -->
-    <section class="bg-white rounded-2xl p-4 shadow-sm border border-stepo-line flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="flex items-center gap-2 text-sm font-medium text-stepo">
-        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-stepo-earth"></i>
-        <span>Filtros rápidos</span>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-        <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">
-          <label for="filterCategory" class="text-xs font-medium text-stepo-muted">Categoría:</label>
-          <select id="filterCategory" class="bg-stepo-bg border border-stepo-line text-slate-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo transition-all cursor-pointer">
-            <option value="Todas">Todas</option>
-            <option value="Factura recibida">Factura recibida</option>
-            <option value="Factura emitida">Factura emitida</option>
-            <option value="Contrato">Contrato</option>
-            <option value="Subvención/Trámite">Subvención/Trámite</option>
-            <option value="Nómina/RRHH">Nómina/RRHH</option>
-          </select>
-        </div>
-        <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2">
-          <label for="filterStatus" class="text-xs font-medium text-stepo-muted">Estado:</label>
-          <select id="filterStatus" class="bg-stepo-bg border border-stepo-line text-slate-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo transition-all cursor-pointer">
-            <option value="Todos">Todos</option>
-            <option value="Pendiente">Pendiente</option>
-            <option value="En revisión">En revisión</option>
-            <option value="Requiere atención">Requiere atención</option>
-            <option value="Listo / Archivado">Listo / Archivado</option>
-          </select>
-        </div>
-        <button id="resetFiltersBtn" class="text-xs font-medium text-stepo hover:text-stepo-dark px-3 py-2 rounded-xl hover:bg-stepo-light transition-colors cursor-pointer">
-          Limpiar filtros
-        </button>
-      </div>
-    </section>
-
-    <!-- Fila de 4 Tarjetas KPI -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-      <!-- KPI 1: Total Documentos -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stepo-line flex items-start justify-between">
+  <main id="inicio">
+    <section class="hero">
+      <div class="container hero-grid">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-stepo-muted">Total documentos</p>
-          <h3 id="kpiTotal" class="text-3xl font-bold text-stepo mt-2">0</h3>
-          <p class="text-xs text-stepo-muted mt-1">Registrados en vista actual</p>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-stepo-light text-stepo flex items-center justify-center shrink-0">
-          <i data-lucide="files" class="w-5 h-5"></i>
-        </div>
-      </div>
-
-      <!-- KPI 2: Pendientes / En revisión -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stepo-line flex items-start justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-stepo-muted">Pendientes / En revisión</p>
-          <h3 id="kpiPending" class="text-3xl font-bold text-amber-700 mt-2">0</h3>
-          <p class="text-xs text-stepo-muted mt-1">En proceso administrativo</p>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center shrink-0">
-          <i data-lucide="clock" class="w-5 h-5"></i>
-        </div>
-      </div>
-
-      <!-- KPI 3: Requieren atención -->
-      <div id="kpiAttentionCard" class="bg-white rounded-2xl p-5 shadow-sm border border-stepo-line flex items-start justify-between transition-colors">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-stepo-muted">Requieren atención</p>
-          <h3 id="kpiAttention" class="text-3xl font-bold text-rose-700 mt-2">0</h3>
-          <p id="kpiAttentionSub" class="text-xs text-rose-600 mt-1">Acción humana necesaria</p>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-700 flex items-center justify-center shrink-0">
-          <i data-lucide="alert-circle" class="w-5 h-5"></i>
-        </div>
-      </div>
-
-      <!-- KPI 4: Próximos vencimientos (15 días) -->
-      <div class="bg-white rounded-2xl p-5 shadow-sm border border-stepo-line flex items-start justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wider text-stepo-muted">Próximos vencimientos</p>
-          <h3 id="kpiUpcoming" class="text-3xl font-bold text-stepo-earth mt-2">0</h3>
-          <p class="text-xs text-stepo-muted mt-1">En los próximos 15 días</p>
-        </div>
-        <div class="w-10 h-10 rounded-xl bg-[#f5efe8] text-stepo-earth flex items-center justify-center shrink-0">
-          <i data-lucide="calendar-clock" class="w-5 h-5"></i>
-        </div>
-      </div>
-    </section>
-
-    <!-- Sección de Gráficos Interactivos -->
-    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <!-- Gráfico de Anillo: Distribución por Estado -->
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-stepo-line flex flex-col">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h2 class="text-base font-semibold text-stepo">Distribución por Estado</h2>
-            <p class="text-xs text-stepo-muted">Proporción de documentos según su fase actual</p>
+          <div class="eyebrow">
+            <span class="brand-dot" style="width:8px;height:8px;" aria-hidden="true"></span>
+            <span>Innovación operativa · Revisión humana</span>
           </div>
-          <i data-lucide="pie-chart" class="w-5 h-5 text-stepo-earth"></i>
-        </div>
-        <div class="relative h-64 w-full flex-1 flex items-center justify-center">
-          <canvas id="statusChart"></canvas>
-        </div>
-      </div>
-
-      <!-- Gráfico de Barras: Importe total (€) por Categoría -->
-      <div class="bg-white rounded-2xl p-6 shadow-sm border border-stepo-line flex flex-col">
-        <div class="flex items-center justify-between mb-4">
-          <div>
-            <h2 class="text-base font-semibold text-stepo">Importe total (€) por Categoría</h2>
-            <p class="text-xs text-stepo-muted">Volumen económico clasificado en el periodo</p>
+          <h1>Control documental y cuadros de mando para decidir a tiempo.</h1>
+          <p>
+            Visibilidad real sobre cobros, vencimientos y expedientes en un panel a medida —sin cambiar tu entorno de trabajo y con criterio humano antes de cada cierre.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contacto">Empezar sin permanencia</a>
+            <a class="btn btn-secondary" href="./stepo_dashboard_v2.html">Ver demo interactiva</a>
           </div>
-          <i data-lucide="bar-chart-3" class="w-5 h-5 text-stepo-earth"></i>
         </div>
-        <div class="relative h-64 w-full flex-1">
-          <canvas id="categoryChart"></canvas>
+
+        <div class="hero-media">
+          <img src="./portada-stepo-zen.jpg" alt="Espacio de trabajo zen minimalista con madera clara y plantas verdes de interior" />
+          <div class="hero-caption">
+            <span><strong>Calma operativa</strong> · Datos claros, cero ruido</span>
+            <span style="color:var(--earth);font-weight:600;">stepo</span>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Tabla de Registro Documental -->
-    <section class="bg-white rounded-2xl shadow-sm border border-stepo-line overflow-hidden">
-      <div class="p-5 border-b border-stepo-line flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h2 class="text-base font-semibold text-stepo">Registro Documental y Próximos Vencimientos</h2>
-          <p class="text-xs text-stepo-muted">Cambia el estado directamente en la tabla para probar la actualización en vivo</p>
-        </div>
-        <div class="relative w-full sm:w-72">
-          <i data-lucide="search" class="w-4 h-4 text-stepo-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input type="text" id="searchInput" placeholder="Buscar por concepto, ID o notas..." class="w-full pl-9 pr-4 py-2 bg-stepo-bg border border-stepo-line rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo transition-all">
-        </div>
-      </div>
+    <section id="propuesta" class="section-alt">
+      <div class="container">
+        <span class="section-tag">Por qué STEPo</span>
+        <h2>No vendemos orden estático: creamos visibilidad para tu negocio.</h2>
+        <p class="section-lead">
+          Clasificar archivos ya lo hace cualquier automatización. Lo que evita recargos, tensiones de caja y carreras de última hora es saber qué falta, cuánto compromete y qué vence en 15 días.
+        </p>
 
-      <div class="overflow-x-auto custom-scrollbar">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-stepo-bg/70 border-b border-stepo-line text-xs font-semibold text-stepo-muted uppercase tracking-wider">
-              <th class="py-3.5 px-4 whitespace-nowrap">ID</th>
-              <th class="py-3.5 px-4 whitespace-nowrap">Concepto / Proveedor</th>
-              <th class="py-3.5 px-4 whitespace-nowrap">Categoría</th>
-              <th class="py-3.5 px-4 whitespace-nowrap text-right">Importe (€)</th>
-              <th class="py-3.5 px-4 whitespace-nowrap">Vencimiento</th>
-              <th class="py-3.5 px-4 whitespace-nowrap text-center">Días restantes</th>
-              <th class="py-3.5 px-4 whitespace-nowrap">Estado (Editable)</th>
-              <th class="py-3.5 px-4">Notas</th>
-            </tr>
-          </thead>
-          <tbody id="documentsTableBody" class="divide-y divide-stepo-line/60 text-sm">
-            <!-- Filas generadas por JavaScript -->
-          </tbody>
-        </table>
-      </div>
-      <!-- Estado vacío -->
-      <div id="emptyState" class="hidden py-12 px-4 text-center">
-        <div class="w-12 h-12 rounded-full bg-stepo-bg text-stepo-muted flex items-center justify-center mx-auto mb-3">
-          <i data-lucide="file-search" class="w-6 h-6"></i>
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge-step">01</span>
+            <h3>Cobros y vencimientos juntos</h3>
+            <p>Cruza importes con fechas críticas para anticipar picos de pago, facturas sin cobrar o renovaciones antes de que venzan.</p>
+          </article>
+          <article class="card">
+            <span class="badge-step">02</span>
+            <h3>Alertas que sí se entienden</h3>
+            <p>Si falta una firma, un justificante o hay un importe duplicado, lo ves en lenguaje claro antes de enviarlo a tu gestoría.</p>
+          </article>
+          <article class="card">
+            <span class="badge-step">03</span>
+            <h3>Criterio humano detrás</h3>
+            <p>La tecnología detecta patrones; una persona valida cada excepción para que nunca dependas de una caja negra.</p>
+          </article>
         </div>
-        <h3 class="text-sm font-medium text-stepo">No se encontraron documentos</h3>
-        <p class="text-xs text-stepo-muted mt-1">Prueba a cambiar los filtros o el término de búsqueda.</p>
       </div>
     </section>
 
+    <section id="laboratorio">
+      <div class="container">
+        <span class="section-tag">Innovación aplicada · Human-in-the-Loop</span>
+        <h2>Laboratorio operativo: una red de seguridad antes de cerrar.</h2>
+        <p class="section-lead">
+          Combinamos reglas de control e inteligencia explicable con revisión humana directa para priorizar lo que de verdad impacta en tu cierre.
+        </p>
+
+        <div class="flow-bar">
+          <div class="flow-step">
+            <span>Paso 1 · Lectura</span>
+            <strong>Captación y normalización de datos</strong>
+          </div>
+          <div class="flow-step">
+            <span>Paso 2 · Motor de reglas</span>
+            <strong>Detección de desfases y duplicados</strong>
+          </div>
+          <div class="flow-step">
+            <span>Paso 3 · Criterio humano</span>
+            <strong>Validación STEPo antes de avisarte</strong>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <h3>Índice de Fricción Documental</h3>
+            <p>Priorizamos cada elemento por proximidad de vencimiento, impacto económico y documentación pendiente, no por orden de llegada.</p>
+          </article>
+          <article class="card">
+            <h3>Trazabilidad y explicación</h3>
+            <p>Cada alerta incluye el motivo legible (salto de numeración, proveedor recurrente con importe inusual o justificante incompleto).</p>
+          </article>
+          <article class="card">
+            <h3>Simulación a 15 días</h3>
+            <p>Anticipa el efecto de un cobro retrasado o un trámite pendiente antes de pasar la foto final a dirección o asesoría.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 12px;">
+      <div class="container">
+        <div class="zen-split">
+          <div class="zen-img">
+            <img src="./zen-plantas-stepo.jpg" alt="Estantería serena de estudio con macetas de cerámica y plantas verdes en luz natural" />
+          </div>
+          <div>
+            <span class="section-tag">Enfoque tranquilo</span>
+            <h2>Diseñado para darte aire, no para añadirte otro software.</h2>
+            <p style="color:var(--muted);margin:0 0 12px;">
+              Sabemos que en una pyme o un proyecto autónomo no sobra tiempo para migraciones largas ni herramientas complejas. Trabajamos sobre tu ritmo actual y te entregamos un cuadro vivo, fácil de leer en un minuto.
+            </p>
+            <div class="notice">
+              <strong>Alcance claro y complementario:</strong> STEPo no sustituye a tu gestoría fiscal, contable ni legal. Preparamos el terreno para ahorrar idas y vueltas y evitar avisos de última hora.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="precios" class="section-alt">
+      <div class="container">
+        <span class="section-tag">Tarifas transparentes</span>
+        <h2>Precios de lanzamiento sin permanencia.</h2>
+        <p class="section-lead">
+          Condiciones especiales para las primeras altas antes de pasar a tarifa estándar de elaboración (importes sin IVA).
+        </p>
+
+        <div class="grid-3">
+          <article class="price-card">
+            <div>
+              <h3>Cuadro Esencial</h3>
+              <p style="color:var(--muted);font-size:0.9rem;margin:4px 0 0;">Para sacar el caos de encima y ver tus plazos claros.</p>
+              <div class="price-amount">190 €</div>
+              <span class="price-old">Tarifa elaboración: 320 € · pago único</span>
+              <ul class="price-list">
+                <li>Diagnóstico inicial y estructura base</li>
+                <li>Registro centralizado de cobros y vencimientos</li>
+                <li>Checklist lista para enviar a tu gestoría</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="#contacto">Elegir Cuadro Esencial</a>
+          </article>
+
+          <article class="price-card featured">
+            <span class="price-badge">Más elegido</span>
+            <div>
+              <h3>Cuadro a Medida + Análisis</h3>
+              <p style="color:var(--muted);font-size:0.9rem;margin:4px 0 0;">Tu panel visual vivo con alertas y criterio humano.</p>
+              <div class="price-amount">340 €</div>
+              <span class="price-old">Tarifa elaboración: 560 € · pago único</span>
+              <ul class="price-list">
+                <li>Todo lo del Cuadro Esencial</li>
+                <li>Panel interactivo con tu marca y gráficos KPI</li>
+                <li>Reglas de detección de anomalías y duplicados</li>
+                <li>Primera revisión humana incluida</li>
+              </ul>
+            </div>
+            <a class="btn btn-primary" href="#contacto">Elegir Cuadro a Medida</a>
+          </article>
+
+          <article class="price-card">
+            <div>
+              <h3>Seguimiento Mensual</h3>
+              <p style="color:var(--muted);font-size:0.9rem;margin:4px 0 0;">Para mantenerlo vivo sin que tengas que tocarlo tú.</p>
+              <div class="price-amount">95 €<span style="font-size:0.95rem;font-weight:500;color:var(--muted);">/mes</span></div>
+              <span class="price-old">Tarifa estándar: 150 €/mes · sin permanencia</span>
+              <ul class="price-list">
+                <li>Actualización periódica del cuadro de mando</li>
+                <li>Revisión humana de excepciones y firmas</li>
+                <li>Aviso anticipado de vencimientos a 15 días</li>
+              </ul>
+            </div>
+            <a class="btn btn-secondary" href="#contacto">Consultar seguimiento</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <span class="section-tag">Preguntas frecuentes</span>
+        <h2>Todo lo que necesitas saber antes de empezar.</h2>
+        <p class="section-lead">
+          Resolvemos de forma directa las dudas habituales sobre privacidad, tiempos, encaje con tu gestoría y metodología.
+        </p>
+
+        <div class="faq-grid">
+          <div class="faq-group">
+            <h3 class="faq-group-title"><span class="faq-dot"></span>Privacidad y seguridad de tus datos</h3>
+            <details open>
+              <summary>¿Tengo que subir facturas sensibles a una plataforma externa?</summary>
+              <p>No. Priorizamos trabajar con acceso controlado sobre tu propio entorno y bajo acuerdo de confidencialidad claro desde el inicio.</p>
+            </details>
+            <details>
+              <summary>¿Quién ve mi información?</summary>
+              <p>Únicamente las personas asignadas a tu revisión. No compartimos datos con terceros ni los usamos para entrenar modelos públicos.</p>
+            </details>
+          </div>
+
+          <div class="faq-group">
+            <h3 class="faq-group-title"><span class="faq-dot"></span>Puesta en marcha y tiempo</h3>
+            <details open>
+              <summary>¿Cuánto tiempo real me va a costar a mí o a mi equipo?</summary>
+              <p>En la mayoría de casos, dos breves sesiones de 30 minutos para entender tus prioridades y validar el resultado. El resto lo preparamos nosotros.</p>
+            </details>
+            <details>
+              <summary>¿En cuánto tiempo tengo el primer cuadro funcionando?</summary>
+              <p>Un Cuadro Esencial suele entregarse operativo en pocos días laborables; uno a medida con reglas de análisis se acuerda con calendario cerrado antes de empezar.</p>
+            </details>
+          </div>
+
+          <div class="faq-group">
+            <h3 class="faq-group-title"><span class="faq-dot"></span>Relación con tu gestoría</h3>
+            <details open>
+              <summary>¿STEPo sustituye a mi asesoría fiscal o contable?</summary>
+              <p>No. No presentamos impuestos ni emitimos asesoramiento fiscal o legal. Preparamos y revisamos la información para que tu gestoría trabaje sin errores ni retrasos.</p>
+            </details>
+            <details>
+              <summary>¿Mi gestoría puede aprovechar el resultado?</summary>
+              <p>Sí. Reciben información coherente, completa y con avisos resueltos de antemano, reduciendo correos de ida y vuelta en cada cierre.</p>
+            </details>
+          </div>
+
+          <div class="faq-group">
+            <h3 class="faq-group-title"><span class="faq-dot"></span>Innovación y supervisión humana</h3>
+            <details open>
+              <summary>¿Qué significa Human-in-the-Loop en mi día a día?</summary>
+              <p>Significa que un sistema detecta duplicados, desfases o faltas de firma, y una persona de STEPo lo comprueba antes de avisarte.</p>
+            </details>
+            <details>
+              <summary>¿Tengo que aprender un software nuevo?</summary>
+              <p>No. Te entregamos un panel visual muy intuitivo (puedes probarlo en la demo interactiva) pensado para consultar en segundos sin curva de aprendizaje.</p>
+            </details>
+          </div>
+
+          <div class="faq-group" style="grid-column: 1 / -1;">
+            <h3 class="faq-group-title"><span class="faq-dot"></span>Precios, lanzamiento y condiciones</h3>
+            <details>
+              <summary>¿Hay permanencia o letra pequeña en la tarifa de lanzamiento?</summary>
+              <p>Ninguna. Los packs de elaboración son de pago único y el seguimiento mensual se puede pausar o cancelar sin penalización.</p>
+            </details>
+            <details>
+              <summary>¿Qué pasa si mi operativa cambia o necesito ajustar indicadores?</summary>
+              <p>Incluimos una ronda de ajuste tras la primera entrega para asegurarnos de que el cuadro refleja tus indicadores reales y te resulta útil desde la primera semana.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section-alt">
+      <div class="container">
+        <span class="section-tag">Contacto</span>
+        <h2>Cuéntanos qué necesitas controlar este mes.</h2>
+        <p class="section-lead">
+          Escríbenos y te responderemos con una propuesta clara, sin tecnicismos y adaptada a tu volumen real.
+        </p>
+
+        <div class="contact-box">
+          <div>
+            <h3 style="margin-top:0;color:var(--ink-green);">Canal directo</h3>
+            <p style="color:var(--muted);margin-top:6px;">
+              Correo oficial: <a href="mailto:stepogestion@gmail.com" style="color:var(--ink-green);font-weight:600;">stepogestion@gmail.com</a>
+            </p>
+            <p style="color:var(--muted);margin-top:12px;font-size:0.94rem;">
+              Al enviar el formulario recibirás acuse de recibo automático y revisaremos tu mensaje con supervisión humana.
+            </p>
+            <div class="notice" style="margin-top:20px;">
+              <strong>También puedes ver la vista de ejemplo:</strong><br />
+              <a href="./stepo_dashboard_v2.html" style="font-weight:600;text-decoration:underline;">Abrir demo interactiva del panel →</a>
+            </div>
+          </div>
+
+          <form action="https://formsubmit.co/stepogestion@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="Nueva consulta desde STEPo Web" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_template" value="table" />
+
+            <div class="form-group">
+              <label for="nombre">Nombre o empresa</label>
+              <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre o razón social" />
+            </div>
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input id="email" name="email" type="email" required placeholder="tu@empresa.com" />
+            </div>
+            <div class="form-group">
+              <label for="plan">¿Qué te interesa explorar?</label>
+              <select id="plan" name="plan">
+                <option value="Cuadro Esencial (190 € lanzamiento)">Cuadro Esencial (190 € lanzamiento)</option>
+                <option value="Cuadro a Medida + Análisis (340 € lanzamiento)" selected>Cuadro a Medida + Análisis (340 € lanzamiento)</option>
+                <option value="Seguimiento Mensual (95 €/mes lanzamiento)">Seguimiento Mensual (95 €/mes lanzamiento)</option>
+                <option value="Diagnóstico / Consulta general">Diagnóstico / Consulta general</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">¿Qué te gustaría resolver primero?</label>
+              <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Ej.: cobros pendientes, vencimientos a 15 días, justificación de una subvención..."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%;">Enviar consulta</button>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Pie de página -->
-  <footer class="mt-auto py-6 border-t border-stepo-line bg-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stepo-muted">
-      <p class="font-medium text-stepo">STEPo | Gestión y Estrategia · Orden documental y secretaría virtual con criterio humano</p>
-      <div class="flex items-center gap-4">
-        <a href="mailto:stepogestion@gmail.com" class="hover:text-stepo font-medium transition-colors">stepogestion@gmail.com</a>
-        <span>·</span>
-        <a href="https://stepogestion.netlify.app/" target="_blank" rel="noopener noreferrer" class="hover:text-stepo transition-colors">stepogestion.netlify.app</a>
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong style="color:var(--ink-green);">STEPo | Gestión y Estrategia</strong> ·
+        <a href="mailto:stepogestion@gmail.com">stepogestion@gmail.com</a>
+      </div>
+      <div>
+        <a href="https://stepogestion.netlify.app/" target="_blank" rel="noopener noreferrer">stepogestion.netlify.app</a>
       </div>
     </div>
   </footer>
-
-  <!-- Modal: Añadir Nuevo Documento (Demo) -->
-  <div id="addDocModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-[#1d352e]/35 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl shadow-xl border border-stepo-line w-full max-w-lg overflow-hidden modal-animate">
-      <div class="px-6 py-4 border-b border-stepo-line flex items-center justify-between bg-stepo-bg/60">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-stepo-light text-stepo flex items-center justify-center">
-            <i data-lucide="file-plus-2" class="w-4 h-4"></i>
-          </div>
-          <h3 class="text-base font-semibold text-stepo">Añadir nuevo documento (Demo)</h3>
-        </div>
-        <button id="closeModalBtn" class="text-stepo-muted hover:text-stepo p-1 rounded-lg hover:bg-stepo-light transition-colors cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <form id="newDocForm" class="p-6 space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="sm:col-span-2">
-            <label for="docConcept" class="block text-xs font-semibold text-stepo mb-1">Concepto / Proveedor *</label>
-            <input type="text" id="docConcept" required placeholder="Ej: Seguro Multirriesgo 2027" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
-          </div>
-
-          <div>
-            <label for="docCategory" class="block text-xs font-semibold text-stepo mb-1">Categoría *</label>
-            <select id="docCategory" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
-              <option value="Factura recibida">Factura recibida</option>
-              <option value="Factura emitida">Factura emitida</option>
-              <option value="Contrato">Contrato</option>
-              <option value="Subvención/Trámite">Subvención/Trámite</option>
-              <option value="Nómina/RRHH">Nómina/RRHH</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="docAmount" class="block text-xs font-semibold text-stepo mb-1">Importe (€)</label>
-            <input type="number" id="docAmount" step="0.01" min="0" value="0.00" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
-          </div>
-
-          <div>
-            <label for="docDueDate" class="block text-xs font-semibold text-stepo mb-1">Fecha de vencimiento *</label>
-            <input type="date" id="docDueDate" required value="2027-01-08" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
-          </div>
-
-          <div>
-            <label for="docStatus" class="block text-xs font-semibold text-stepo mb-1">Estado inicial</label>
-            <select id="docStatus" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm bg-white focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
-              <option value="Pendiente">Pendiente</option>
-              <option value="En revisión">En revisión</option>
-              <option value="Requiere atención">Requiere atención</option>
-              <option value="Listo / Archivado">Listo / Archivado</option>
-            </select>
-          </div>
-
-          <div class="sm:col-span-2">
-            <label for="docNotes" class="block text-xs font-semibold text-stepo mb-1">Notas / Observaciones</label>
-            <input type="text" id="docNotes" placeholder="Ej: Revisar condiciones de renovación" class="w-full px-3 py-2 border border-stepo-line rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-stepo/20 focus:border-stepo">
-          </div>
-        </div>
-
-        <div class="pt-3 flex items-center justify-end gap-3 border-t border-stepo-line">
-          <button type="button" id="cancelModalBtn" class="px-4 py-2 text-sm font-medium text-stepo-muted hover:bg-stepo-bg rounded-xl transition-colors cursor-pointer">
-            Cancelar
-          </button>
-          <button type="submit" class="px-5 py-2 text-sm font-medium bg-stepo hover:bg-stepo-dark text-white rounded-xl transition-colors shadow-sm cursor-pointer">
-            Guardar documento
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Lógica de la aplicación -->
-  <script>
-    const REF_DATE = new Date('2026-12-28T00:00:00');
-
-    let documents = [
-      { id: 'DOC-001', dateIn: '2026-12-15', category: 'Factura recibida', concept: 'Iberdrola - Luz Noviembre', amount: 120.50, dueDate: '2026-12-30', status: 'Pendiente', notes: 'Revisar cargo' },
-      { id: 'DOC-002', dateIn: '2026-12-18', category: 'Contrato', concept: 'Alquiler Oficina 2027', amount: 650.00, dueDate: '2027-01-05', status: 'Requiere atención', notes: 'Falta firma del arrendador' },
-      { id: 'DOC-003', dateIn: '2026-12-20', category: 'Factura emitida', concept: 'Cliente Alpha - Consultoría', amount: 980.00, dueDate: '2027-01-20', status: 'Listo / Archivado', notes: 'Enviada y archivada' },
-      { id: 'DOC-004', dateIn: '2026-12-22', category: 'Subvención/Trámite', concept: 'Ayuda Digitalización Pyme', amount: 0.00, dueDate: '2027-01-10', status: 'En revisión', notes: 'Esperando confirmación de registro' },
-      { id: 'DOC-005', dateIn: '2026-12-27', category: 'Nómina/RRHH', concept: 'Nómina Diciembre', amount: 1450.00, dueDate: '2027-01-02', status: 'Pendiente', notes: 'Pendiente de validar importe' }
-    ];
-
-    const statusStyles = {
-      'Pendiente': { badge: 'bg-amber-50 text-amber-800 border-amber-200', chart: '#d4a359' },
-      'En revisión': { badge: 'bg-[#f5efe8] text-[#7c5f3f] border-[#e4d5c3]', chart: '#9b7a54' },
-      'Requiere atención': { badge: 'bg-rose-50 text-rose-700 border-rose-200', chart: '#c05656' },
-      'Listo / Archivado': { badge: 'bg-stepo-light text-stepo border-[#cbd8d2]', chart: '#1d352e' }
-    };
-
-    let statusChartInstance = null;
-    let categoryChartInstance = null;
-
-    function getDaysRemaining(dueDateStr) {
-      const due = new Date(dueDateStr + 'T00:00:00');
-      return Math.round((due - REF_DATE) / (1000 * 60 * 60 * 24));
-    }
-
-    function formatDateES(dateStr) {
-      if (!dateStr) return '-';
-      const [y, m, d] = dateStr.split('-');
-      return `${d}/${m}/${y}`;
-    }
-
-    function formatCurrency(val) {
-      return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(val);
-    }
-
-    function getFilteredDocuments() {
-      const cat = document.getElementById('filterCategory').value;
-      const status = document.getElementById('filterStatus').value;
-      const search = document.getElementById('searchInput').value.trim().toLowerCase();
-
-      return documents.filter(doc => {
-        const matchCat = cat === 'Todas' || doc.category === cat;
-        const matchStatus = status === 'Todos' || doc.status === status;
-        const matchSearch = !search ||
-          doc.id.toLowerCase().includes(search) ||
-          doc.concept.toLowerCase().includes(search) ||
-          doc.notes.toLowerCase().includes(search) ||
-          doc.category.toLowerCase().includes(search);
-        return matchCat && matchStatus && matchSearch;
-      });
-    }
-
-    function updateKPIs(filtered) {
-      const total = filtered.length;
-      const pendingOrReview = filtered.filter(d => d.status === 'Pendiente' || d.status === 'En revisión').length;
-      const attention = filtered.filter(d => d.status === 'Requiere atención').length;
-      const upcoming = filtered.filter(d => {
-        const days = getDaysRemaining(d.dueDate);
-        return days >= 0 && days <= 15 && d.status !== 'Listo / Archivado';
-      }).length;
-
-      document.getElementById('kpiTotal').textContent = total;
-      document.getElementById('kpiPending').textContent = pendingOrReview;
-      document.getElementById('kpiAttention').textContent = attention;
-      document.getElementById('kpiUpcoming').textContent = upcoming;
-
-      const attCard = document.getElementById('kpiAttentionCard');
-      const attSub = document.getElementById('kpiAttentionSub');
-      if (attention > 0) {
-        attCard.classList.remove('bg-white', 'border-stepo-line');
-        attCard.classList.add('bg-rose-50/60', 'border-rose-200');
-        attSub.textContent = '¡Acción humana necesaria!';
-      } else {
-        attCard.classList.add('bg-white', 'border-stepo-line');
-        attCard.classList.remove('bg-rose-50/60', 'border-rose-200');
-        attSub.textContent = 'Todo bajo control';
-      }
-    }
-
-    function updateTable(filtered) {
-      const tbody = document.getElementById('documentsTableBody');
-      const emptyState = document.getElementById('emptyState');
-      tbody.innerHTML = '';
-
-      if (filtered.length === 0) {
-        emptyState.classList.remove('hidden');
-        return;
-      } else {
-        emptyState.classList.add('hidden');
-      }
-
-      filtered.forEach(doc => {
-        const days = getDaysRemaining(doc.dueDate);
-        let daysBadge = '';
-        if (doc.status === 'Listo / Archivado') {
-          daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-stepo-bg text-stepo-muted">Completado</span>`;
-        } else if (days < 0) {
-          daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-100 text-rose-700">Vencido (${Math.abs(days)}d)</span>`;
-        } else if (days <= 5) {
-          daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-700">${days} días</span>`;
-        } else if (days <= 15) {
-          daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-800">${days} días</span>`;
-        } else {
-          daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-stepo-bg text-stepo-muted">${days} días</span>`;
-        }
-
-        const styleClass = statusStyles[doc.status]?.badge || 'bg-stepo-bg text-stepo';
-        const tr = document.createElement('tr');
-        tr.className = 'hover:bg-stepo-bg/50 transition-colors';
-        tr.innerHTML = `
-          <td class="py-3.5 px-4 font-mono text-xs font-semibold text-stepo whitespace-nowrap">${doc.id}</td>
-          <td class="py-3.5 px-4 font-medium text-slate-900 min-w-[180px]">${doc.concept}</td>
-          <td class="py-3.5 px-4 text-stepo-muted whitespace-nowrap">${doc.category}</td>
-          <td class="py-3.5 px-4 text-right font-medium text-slate-800 whitespace-nowrap">${formatCurrency(doc.amount)}</td>
-          <td class="py-3.5 px-4 text-stepo-muted whitespace-nowrap">${formatDateES(doc.dueDate)}</td>
-          <td class="py-3.5 px-4 text-center whitespace-nowrap">${daysBadge}</td>
-          <td class="py-3.5 px-4 whitespace-nowrap">
-            <select onchange="changeDocStatus('${doc.id}', this.value)" class="text-xs font-medium rounded-full px-3 py-1 border focus:outline-none focus:ring-2 focus:ring-stepo/20 cursor-pointer transition-colors ${styleClass}">
-              <option value="Pendiente" ${doc.status === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
-              <option value="En revisión" ${doc.status === 'En revisión' ? 'selected' : ''}>En revisión</option>
-              <option value="Requiere atención" ${doc.status === 'Requiere atención' ? 'selected' : ''}>Requiere atención</option>
-              <option value="Listo / Archivado" ${doc.status === 'Listo / Archivado' ? 'selected' : ''}>Listo / Archivado</option>
-            </select>
-          </td>
-          <td class="py-3.5 px-4 text-xs text-stepo-muted min-w-[160px]">${doc.notes || '-'}</td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    window.changeDocStatus = function(id, newStatus) {
-      const doc = documents.find(d => d.id === id);
-      if (doc) {
-        doc.status = newStatus;
-        renderDashboard();
-      }
-    };
-
-    function updateCharts(filtered) {
-      const statuses = ['Pendiente', 'En revisión', 'Requiere atención', 'Listo / Archivado'];
-      const statusCounts = statuses.map(s => filtered.filter(d => d.status === s).length);
-      const statusColors = statuses.map(s => statusStyles[s].chart);
-
-      const ctxStatus = document.getElementById('statusChart').getContext('2d');
-      if (statusChartInstance) {
-        statusChartInstance.data.datasets[0].data = statusCounts;
-        statusChartInstance.update();
-      } else {
-        statusChartInstance = new Chart(ctxStatus, {
-          type: 'doughnut',
-          data: {
-            labels: statuses,
-            datasets: [{
-              data: statusCounts,
-              backgroundColor: statusColors,
-              borderWidth: 2,
-              borderColor: '#ffffff',
-              hoverOffset: 6
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '66%',
-            plugins: {
-              legend: {
-                position: 'bottom',
-                labels: { padding: 16, usePointStyle: true, pointStyle: 'circle', font: { family: 'Inter', size: 12 } }
-              },
-              tooltip: {
-                callbacks: { label: ctx => ` ${ctx.label}: ${ctx.raw} doc(s)` }
-              }
-            }
-          }
-        });
-      }
-
-      const categories = ['Factura recibida', 'Factura emitida', 'Contrato', 'Subvención/Trámite', 'Nómina/RRHH'];
-      const catAmounts = categories.map(cat =>
-        filtered.filter(d => d.category === cat).reduce((sum, item) => sum + Number(item.amount || 0), 0)
-      );
-
-      const ctxCat = document.getElementById('categoryChart').getContext('2d');
-      if (categoryChartInstance) {
-        categoryChartInstance.data.datasets[0].data = catAmounts;
-        categoryChartInstance.update();
-      } else {
-        categoryChartInstance = new Chart(ctxCat, {
-          type: 'bar',
-          data: {
-            labels: categories,
-            datasets: [{
-              label: 'Importe (€)',
-              data: catAmounts,
-              backgroundColor: '#1d352e',
-              hoverBackgroundColor: '#9b7a54',
-              borderRadius: 8,
-              barPercentage: 0.55
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            plugins: {
-              legend: { display: false },
-              tooltip: { callbacks: { label: ctx => ' ' + formatCurrency(ctx.raw) } }
-            },
-            scales: {
-              y: {
-                beginAtZero: true,
-                grid: { color: '#f0eee7' },
-                ticks: { font: { family: 'Inter', size: 11 }, callback: value => value + ' €' }
-              },
-              x: {
-                grid: { display: false },
-                ticks: { font: { family: 'Inter', size: 11 } }
-              }
-            }
-          }
-        });
-      }
-    }
-
-    function renderDashboard() {
-      const filtered = getFilteredDocuments();
-      updateKPIs(filtered);
-      updateTable(filtered);
-      updateCharts(filtered);
-    }
-
-    document.getElementById('filterCategory').addEventListener('change', renderDashboard);
-    document.getElementById('filterStatus').addEventListener('change', renderDashboard);
-    document.getElementById('searchInput').addEventListener('input', renderDashboard);
-    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
-      document.getElementById('filterCategory').value = 'Todas';
-      document.getElementById('filterStatus').value = 'Todos';
-      document.getElementById('searchInput').value = '';
-      renderDashboard();
-    });
-
-    const modal = document.getElementById('addDocModal');
-    const toggleModal = show => modal.classList.toggle('hidden', !show);
-
-    document.getElementById('openModalBtn').addEventListener('click', () => toggleModal(true));
-    document.getElementById('closeModalBtn').addEventListener('click', () => toggleModal(false));
-    document.getElementById('cancelModalBtn').addEventListener('click', () => toggleModal(false));
-    modal.addEventListener('click', e => { if (e.target === modal) toggleModal(false); });
-
-    document.getElementById('newDocForm').addEventListener('submit', e => {
-      e.preventDefault();
-      const newId = `DOC-${String(documents.length + 1).padStart(3, '0')}`;
-      documents.unshift({
-        id: newId,
-        dateIn: '2026-12-28',
-        category: document.getElementById('docCategory').value,
-        concept: document.getElementById('docConcept').value.trim(),
-        amount: parseFloat(document.getElementById('docAmount').value) || 0,
-        dueDate: document.getElementById('docDueDate').value,
-        status: document.getElementById('docStatus').value,
-        notes: document.getElementById('docNotes').value.trim()
-      });
-      e.target.reset();
-      document.getElementById('docAmount').value = '0.00';
-      document.getElementById('docDueDate').value = '2027-01-08';
-      toggleModal(false);
-      renderDashboard();
-    });
-
-    window.onload = function() {
-      lucide.createIcons();
-      renderDashboard();
-    };
-  </script>
 </body>
 </html>
