@@ -1,75 +1,175 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Stepo Gestión — Panel de Control de Orden Documental</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'sans-serif'] },
-          colors: {
-            stepo: { DEFAULT: '#37618e', dark: '#2a4b6e', light: '#eef3f8', bg: '#f4f6f9' }
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    body { background-color: #f4f6f9; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
-    .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
-    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
-    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-    @keyframes fadeIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
-    .modal-animate { animation: fadeIn 0.2s ease-out forwards; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#20372e">
+<title>STEPo | Panel de control documental</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+:root{--green:#20372e;--green2:#30483d;--ink:#252c27;--muted:#69736c;--paper:#f5f3ed;--white:#fffefa;--sand:#d8cbb8;--line:#e5e1d8;--accent:#a88f70;--max:1120px}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.6 "DM Sans",Arial,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.serif{font-family:"Playfair Display",Georgia,serif;font-weight:500;letter-spacing:-.03em}.eyebrow{font-size:.68rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;color:var(--accent)}
+header{background:rgba(255,254,250,.96);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.nav{min-height:80px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{font-size:1.9rem;font-weight:700;letter-spacing:-.09em;color:var(--green);line-height:1}.brand small{display:block;font-size:.46rem;letter-spacing:.18em;margin-top:6px}.nav-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;padding:11px 18px;background:var(--green);color:#fffefa;border:1px solid var(--green);font-size:.8rem;font-weight:600;cursor:pointer}.btn:hover{background:var(--green2)}.outline{background:transparent;color:var(--green)}.outline:hover{background:var(--green);color:#fffefa}
+main{padding:44px 0 72px;display:grid;gap:24px}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}.head h1{font:clamp(2.1rem,4vw,3.1rem)/1.08 "Playfair Display",Georgia,serif;color:var(--green);margin:8px 0 6px}.head p{margin:0;color:var(--muted);font-size:.92rem}
+.panel{background:var(--white);border:1px solid var(--line);padding:22px}.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}.filter-group{display:flex;gap:10px;flex-wrap:wrap;align-items:center}select,input{padding:10px 12px;border:1px solid #dcded6;background:#fffefa;font:.85rem "DM Sans",sans-serif;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.kpi{background:var(--white);padding:24px}.kpi .label{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}.kpi .val{font:2.2rem/1.1 "Playfair Display",Georgia,serif;color:var(--green);margin:10px 0 4px}.kpi .sub{font-size:.78rem;color:var(--muted)}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:20px}.chart-box{background:var(--white);border:1px solid var(--line);padding:24px}.chart-box h2{font:1.35rem/1.2 "Playfair Display",Georgia,serif;color:var(--green);margin:4px 0 16px}.chart-wrap{position:relative;height:240px}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.86rem}th{text-align:left;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:12px 14px;border-bottom:1px solid var(--line);background:var(--paper)}td{padding:13px 14px;border-bottom:1px solid var(--line);vertical-align:middle}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;color:var(--green);font-weight:600}.right{text-align:right}.center{text-align:center}
+.pill{display:inline-block;padding:4px 10px;font-size:.74rem;border:1px solid var(--line);background:var(--paper);color:var(--green)}.pill-warn{border-color:#d8cbb8;background:#f7f2e8;color:#6c5228}.pill-alert{border-color:#d9a7a0;background:#fdf1ef;color:#8a2c22}.pill-ok{border-color:#b8cfc4;background:#eff7f3;color:#20372e}
+.modal{position:fixed;inset:0;background:rgba(24,42,35,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:30}.modal.open{display:flex}.modal-card{background:var(--white);border:1px solid var(--line);width:min(540px,100%);padding:28px;display:grid;gap:14px}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h3{font:1.5rem/1.2 "Playfair Display",Georgia,serif;color:var(--green);margin:0}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:grid;gap:5px;font-size:.76rem;font-weight:600;color:#46534a}
+footer{background:#182a23;color:#dce2dc;padding:26px 0}.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:.76rem;color:#bfc9c1}
+@media(max-width:860px){.kpis{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}.kpis,.grid-2{grid-template-columns:1fr}}
+</style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col">
+<body>
+<header><div class="wrap nav"><a class="brand" href="/">stepo<small>GESTIÓN, ESTRATEGIA &amp; ORDEN</small></a><div class="nav-actions"><a class="btn outline" href="/">Volver a la portada</a><button class="btn" id="openModal">+ Nuevo registro</button></div></div></header>
 
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-      <div class="flex items-center gap-3.5">
-        <div class="w-10 h-10 rounded-xl bg-stepo flex items-center justify-center text-white shadow-sm shrink-0">
-          <i data-lucide="folder-kanban" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Stepo Gestión — Panel de Orden Documental</h1>
-            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-stepo-light text-stepo border border-blue-200/60">DEMO</span>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-500">Vista ejecutiva de control y vencimientos (Demo con datos ficticios · Ref: 28/12/2026)</p>
-        </div>
-      </div>
-      <button id="openModalBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-stepo hover:bg-stepo-dark text-white font-medium text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm cursor-pointer">
-        <i data-lucide="plus" class="w-4 h-4"></i>
-        <span>+ Nuevo documento (Demo)</span>
-      </button>
+<main class="wrap">
+  <div class="head">
+    <div>
+      <div class="eyebrow">Vista de demostración · Datos ficticios</div>
+      <h1 class="serif">Panel de control documental</h1>
+      <p>Seguimiento de vencimientos, estados y clasificación · Referencia 28/12/2026</p>
     </div>
-  </header>
+  </div>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
-    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="flex items-center gap-2 text-sm font-medium text-slate-700">
-        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-stepo"></i>
-        <span>Filtros rápidos</span>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
-        <select id="filterCategory" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2 cursor-pointer">
-          <option value="Todas">Todas</option>
-          <option value="Factura recibida">Factura recibida</option>
-          <option value="Factura emitida">Factura emitida</option>
-          <option value="Contrato">Contrato</option>
-          <option value="Subvención/Trámite">Subvención/Trámite</option>
-          <option value="Nómina/RRHH">Nómina/RRHH</option>
-        </select>
-        <select id="filterStatus" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2 cursor-pointer">
+  <section class="panel filters">
+    <div class="filter-group">
+      <select id="filterCat">
+        <option value="Todas">Todas las categorías</option>
+        <option value="Factura recibida">Factura recibida</option>
+        <option value="Factura emitida">Factura emitida</option>
+        <option value="Contrato">Contrato</option>
+        <option value="Subvención/Trámite">Subvención/Trámite</option>
+        <option value="Nómina/RRHH">Nómina/RRHH</option>
+      </select>
+      <select id="filterStatus">
+        <option value="Todos">Todos los estados</option>
+        <option value="Pendiente">Pendiente</option>
+        <option value="En revisión">En revisión</option>
+        <option value="Requiere atención">Requiere atención</option>
+        <option value="Listo / Archivado">Listo / Archivado</option>
+      </select>
+      <button class="btn outline" id="resetBtn" type="button">Limpiar</button>
+    </div>
+    <input id="searchInput" type="search" placeholder="Buscar concepto, ID o nota...">
+  </section>
+
+  <section class="kpis">
+    <div class="kpi"><div class="label">Total registros</div><div class="val" id="kpiTotal">0</div><div class="sub">Vista filtrada</div></div>
+    <div class="kpi"><div class="label">En curso</div><div class="val" id="kpiPending">0</div><div class="sub">Pendiente o en revisión</div></div>
+    <div class="kpi"><div class="label">Requieren atención</div><div class="val" id="kpiAttention">0</div><div class="sub">Revisión prioritaria</div></div>
+    <div class="kpi"><div class="label">Vencimientos (15d)</div><div class="val" id="kpiUpcoming">0</div><div class="sub">Próximos 15 días</div></div>
+  </section>
+
+  <section class="charts">
+    <div class="chart-box"><div class="eyebrow">Estados</div><h2 class="serif">Distribución documental</h2><div class="chart-wrap"><canvas id="statusChart"></canvas></div></div>
+    <div class="chart-box"><div class="eyebrow">Volumen</div><h2 class="serif">Importe (€) por categoría</h2><div class="chart-wrap"><canvas id="categoryChart"></canvas></div></div>
+  </section>
+
+  <section class="panel" style="padding:0">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Concepto</th><th>Categoría</th><th class="right">Importe</th><th>Vencimiento</th><th class="center">Plazo</th><th>Estado</th><th>Notas</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal">
+  <form class="modal-card" id="docForm">
+    <div class="modal-head"><h3 class="serif">Añadir registro (Demo)</h3><button type="button" class="btn outline" id="closeModal">Cerrar</button></div>
+    <label>Concepto<input id="fConcept" required placeholder="Ej: Renovación póliza 2027"></label>
+    <div class="grid-2">
+      <label>Categoría<select id="fCat"><option>Factura recibida</option><option>Factura emitida</option><option>Contrato</option><option>Subvención/Trámite</option><option>Nómina/RRHH</option></select></label>
+      <label>Importe (€)<input id="fAmount" type="number" step="0.01" min="0" value="0.00"></label>
+    </div>
+    <div class="grid-2">
+      <label>Vencimiento<input id="fDate" type="date" required value="2027-01-08"></label>
+      <label>Estado<select id="fStatus"><option>Pendiente</option><option>En revisión</option><option>Requiere atención</option><option>Listo / Archivado</option></select></label>
+    </div>
+    <label>Notas<input id="fNotes" placeholder="Observación breve"></label>
+    <button class="btn" type="submit">Guardar en demo</button>
+  </form>
+</div>
+
+<footer><div class="wrap foot"><span>STEPo · Orden documental y estrategia operativa</span><span>Maqueta interactiva · Datos ficticios</span></div></footer>
+
+<script>
+const REF = new Date('2026-12-28T00:00:00');
+let docs = [
+  {id:'DOC-001',concept:'Iberdrola - Luz Noviembre',cat:'Factura recibida',amount:120.50,due:'2026-12-30',status:'Pendiente',notes:'Revisar cargo'},
+  {id:'DOC-002',concept:'Alquiler Oficina 2027',cat:'Contrato',amount:650.00,due:'2027-01-05',status:'Requiere atención',notes:'Pendiente de firma'},
+  {id:'DOC-003',concept:'Cliente Alpha - Consultoría',cat:'Factura emitida',amount:980.00,due:'2027-01-20',status:'Listo / Archivado',notes:'Archivado'},
+  {id:'DOC-004',concept:'Ayuda Digitalización Pyme',cat:'Subvención/Trámite',amount:0.00,due:'2027-01-10',status:'En revisión',notes:'Confirmación en curso'},
+  {id:'DOC-005',concept:'Nómina Diciembre',cat:'Nómina/RRHH',amount:1450.00,due:'2027-01-02',status:'Pendiente',notes:'Validar importe'}
+];
+const statuses = ['Pendiente','En revisión','Requiere atención','Listo / Archivado'];
+const cats = ['Factura recibida','Factura emitida','Contrato','Subvención/Trámite','Nómina/RRHH'];
+const statusClass = {'Pendiente':'pill-warn','En revisión':'pill','Requiere atención':'pill-alert','Listo / Archivado':'pill-ok'};
+const colors = ['#a88f70','#5b7a6d','#8f4b43','#20372e'];
+let chStatus, chCat;
+
+const daysLeft = d => Math.round((new Date(d+'T00:00:00') - REF)/86400000);
+const eur = v => new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(v);
+
+function filteredDocs(){
+  const c = filterCat.value, s = filterStatus.value, q = searchInput.value.trim().toLowerCase();
+  return docs.filter(d => (c==='Todas'||d.cat===c) && (s==='Todos'||d.status===s) && (!q || d.id.toLowerCase().includes(q) || d.concept.toLowerCase().includes(q) || (d.notes||'').toLowerCase().includes(q)));
+}
+
+function render(){
+  const list = filteredDocs();
+  kpiTotal.textContent = list.length;
+  kpiPending.textContent = list.filter(d => d.status==='Pendiente' || d.status==='En revisión').length;
+  kpiAttention.textContent = list.filter(d => d.status==='Requiere atención').length;
+  kpiUpcoming.textContent = list.filter(d => { const n = daysLeft(d.due); return n>=0 && n<=15 && d.status!=='Listo / Archivado'; }).length;
+
+  tbody.innerHTML = list.map(d => {
+    const n = daysLeft(d.due);
+    const plazo = d.status==='Listo / Archivado' ? 'OK' : (n<0 ? `Vencido (${Math.abs(n)}d)` : `${n}d`);
+    return `<tr>
+      <td class="mono">${d.id}</td>
+      <td>${d.concept}</td>
+      <td>${d.cat}</td>
+      <td class="right">${eur(d.amount)}</td>
+      <td>${d.due}</td>
+      <td class="center">${plazo}</td>
+      <td><select class="pill ${statusClass[d.status]||''}" onchange="setStatus('${d.id}',this.value)">${statuses.map(st=>`<option ${st===d.status?'selected':''}>${st}</option>`).join('')}</select></td>
+      <td>${d.notes||'-'}</td>
+    </tr>`;
+  }).join('');
+
+  const sData = statuses.map(st => list.filter(d=>d.status===st).length);
+  const cData = cats.map(ct => list.filter(d=>d.cat===ct).reduce((a,b)=>a+Number(b.amount||0),0));
+
+  if(chStatus){ chStatus.data.datasets[0].data = sData; chStatus.update(); }
+  else chStatus = new Chart(statusChart,{type:'doughnut',data:{labels:statuses,datasets:[{data:sData,backgroundColor:colors,borderColor:'#fffefa',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'64%',plugins:{legend:{position:'bottom'}}}});
+
+  if(chCat){ chCat.data.datasets[0].data = cData; chCat.update(); }
+  else chCat = new Chart(categoryChart,{type:'bar',data:{labels:cats,datasets:[{data:cData,backgroundColor:'#20372e'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+}
+
+window.setStatus = (id,val) => { const d = docs.find(x=>x.id===id); if(d){ d.status=val; render(); } };
+[filterCat,filterStatus,searchInput].forEach(el => el.addEventListener('input',render));
+resetBtn.onclick = () => { filterCat.value='Todas'; filterStatus.value='Todos'; searchInput.value=''; render(); };
+openModal.onclick = () => modal.classList.add('open');
+closeModal.onclick = () => modal.classList.remove('open');
+docForm.onsubmit = e => {
+  e.preventDefault();
+  docs.unshift({id:`DOC-${String(docs.length+1).padStart(3,'0')}`,concept:fConcept.value.trim(),cat:fCat.value,amount:parseFloat(fAmount.value)||0,due:fDate.value,status:fStatus.value,notes:fNotes.value.trim()});
+  e.target.reset(); fAmount.value='0.00'; fDate.value='2027-01-08'; modal.classList.remove('open'); render();
+};
+render();
+</script>
+</body></html>
           <option value="Todos">Todos</option>
           <option value="Pendiente">Pendiente</option>
           <option value="En revisión">En revisión</option>
