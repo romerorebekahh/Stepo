@@ -1,89 +1,429 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Stepo Gestión — Panel de Control de Orden Documental</title>
- <!-- Google Fonts: Inter -->
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
- <!-- Tailwind CSS -->
- <script src="https://cdn.tailwindcss.com"></script>
- <!-- Chart.js -->
- <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
- <!-- Lucide Icons -->
- <script src="https://unpkg.com/lucide@latest"></script>
- <script>
- tailwind.config = {
- theme: {
- extend: {
- fontFamily: {
- sans: ['Inter', 'sans-serif'],
- },
- colors: {
- stepo: {
- DEFAULT: '#37618e',
- dark: '#2a4b6e',
- light: '#eef3f8',
- bg: '#f4f6f9'
- }
- }
- }
- }
- }
- </script>
- <style>
- body {
- background-color: #f4f6f9;
- font-family: 'Inter', sans-serif;
- -webkit-font-smoothing: antialiased;
- }
- /* Scrollbar sutil para la tabla */
- .custom-scrollbar::-webkit-scrollbar {
- height: 6px;
- width: 6px;
- }
- .custom-scrollbar::-webkit-scrollbar-track {
- background: #f1f5f9;
- border-radius: 4px;
- }
- .custom-scrollbar::-webkit-scrollbar-thumb {
- background: #cbd5e1;
- border-radius: 4px;
- }
- .custom-scrollbar::-webkit-scrollbar-thumb:hover {
- background: #94a3b8;
- }
- /* Animación suave para el modal */
- @keyframes fadeIn {
- from { opacity: 0; transform: scale(0.97); }
- to { opacity: 1; transform: scale(1); }
- }
- .modal-animate {
- animation: fadeIn 0.2s ease-out forwards;
- }
- </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stepo Gestión — Panel de Control de Orden Documental</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            stepo: { DEFAULT: '#37618e', dark: '#2a4b6e', light: '#eef3f8', bg: '#f4f6f9' }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #f4f6f9; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    .custom-scrollbar::-webkit-scrollbar { height: 6px; width: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+    .modal-animate { animation: fadeIn 0.2s ease-out forwards; }
+  </style>
 </head>
 <body class="text-slate-800 min-h-screen flex flex-col">
 
- <!-- Cabecera Superior -->
- <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
- <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
- <div class="flex items-center gap-3.5">
- <div class="w-10 h-10 rounded-xl bg-stepo flex items-center justify-center text-white shadow-sm shrink-0">
- <i data-lucide="folder-kanban" class="w-5 h-5"></i>
- </div>
- <div>
- <div class="flex items-center gap-2 flex-wrap">
- <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Stepo Gestión — Panel de Orden Documental</h1>
- <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-stepo-light text-stepo border border-blue-200/60">
- DEMO
- </span>
- </div>
- <p class="text-xs sm:text-sm text-slate-500">Vista ejecutiva de control y vencimientos (Demo con datos ficticios · Ref: 28/12/2026)</p>
- </div>
- </div>
- <div class="flex items-center gap-3">
- <button id="openModalBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-stepo hover:bg-stepo-dark text-white font-medium text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm cursor-pointer">
- <i data
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div class="flex items-center gap-3.5">
+        <div class="w-10 h-10 rounded-xl bg-stepo flex items-center justify-center text-white shadow-sm shrink-0">
+          <i data-lucide="folder-kanban" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">Stepo Gestión — Panel de Orden Documental</h1>
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-stepo-light text-stepo border border-blue-200/60">DEMO</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-500">Vista ejecutiva de control y vencimientos (Demo con datos ficticios · Ref: 28/12/2026)</p>
+        </div>
+      </div>
+      <button id="openModalBtn" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-stepo hover:bg-stepo-dark text-white font-medium text-sm px-4 py-2.5 rounded-xl transition-colors shadow-sm cursor-pointer">
+        <i data-lucide="plus" class="w-4 h-4"></i>
+        <span>+ Nuevo documento (Demo)</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex items-center gap-2 text-sm font-medium text-slate-700">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-stepo"></i>
+        <span>Filtros rápidos</span>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+        <select id="filterCategory" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2 cursor-pointer">
+          <option value="Todas">Todas</option>
+          <option value="Factura recibida">Factura recibida</option>
+          <option value="Factura emitida">Factura emitida</option>
+          <option value="Contrato">Contrato</option>
+          <option value="Subvención/Trámite">Subvención/Trámite</option>
+          <option value="Nómina/RRHH">Nómina/RRHH</option>
+        </select>
+        <select id="filterStatus" class="bg-slate-50 border border-slate-200 text-slate-700 text-sm rounded-xl px-3 py-2 cursor-pointer">
+          <option value="Todos">Todos</option>
+          <option value="Pendiente">Pendiente</option>
+          <option value="En revisión">En revisión</option>
+          <option value="Requiere atención">Requiere atención</option>
+          <option value="Listo / Archivado">Listo / Archivado</option>
+        </select>
+        <button id="resetFiltersBtn" class="text-xs font-medium text-stepo hover:text-stepo-dark px-3 py-2 rounded-xl hover:bg-stepo-light cursor-pointer">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total documentos</p>
+          <h3 id="kpiTotal" class="text-3xl font-bold text-slate-900 mt-2">0</h3>
+          <p class="text-xs text-slate-400 mt-1">Registrados en vista actual</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-stepo-light text-stepo flex items-center justify-center shrink-0"><i data-lucide="files" class="w-5 h-5"></i></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Pendientes / En revisión</p>
+          <h3 id="kpiPending" class="text-3xl font-bold text-amber-600 mt-2">0</h3>
+          <p class="text-xs text-slate-400 mt-1">En proceso administrativo</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shrink-0"><i data-lucide="clock" class="w-5 h-5"></i></div>
+      </div>
+
+      <div id="kpiAttentionCard" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between transition-colors">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Requieren atención</p>
+          <h3 id="kpiAttention" class="text-3xl font-bold text-rose-600 mt-2">0</h3>
+          <p id="kpiAttentionSub" class="text-xs text-rose-500 mt-1">Acción humana necesaria</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i data-lucide="alert-circle" class="w-5 h-5"></i></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Próximos vencimientos</p>
+          <h3 id="kpiUpcoming" class="text-3xl font-bold text-stepo mt-2">0</h3>
+          <p class="text-xs text-slate-400 mt-1">En los próximos 15 días</p>
+        </div>
+        <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0"><i data-lucide="calendar-clock" class="w-5 h-5"></i></div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Distribución por Estado</h2>
+            <p class="text-xs text-slate-500">Proporción de documentos según su fase actual</p>
+          </div>
+          <i data-lucide="pie-chart" class="w-5 h-5 text-slate-400"></i>
+        </div>
+        <div class="relative h-64 w-full flex-1 flex items-center justify-center"><canvas id="statusChart"></canvas></div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 flex flex-col">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-base font-semibold text-slate-900">Importe total (€) por Categoría</h2>
+            <p class="text-xs text-slate-500">Volumen económico clasificado en el periodo</p>
+          </div>
+          <i data-lucide="bar-chart-3" class="w-5 h-5 text-slate-400"></i>
+        </div>
+        <div class="relative h-64 w-full flex-1"><canvas id="categoryChart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+      <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-base font-semibold text-slate-900">Registro Documental y Próximos Vencimientos</h2>
+          <p class="text-xs text-slate-500">Cambia el estado directamente en la tabla para probar la actualización en vivo</p>
+        </div>
+        <div class="relative w-full sm:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input type="text" id="searchInput" placeholder="Buscar por concepto, ID o notas..." class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+        </div>
+      </div>
+
+      <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-50/80 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+              <th class="py-3.5 px-4 whitespace-nowrap">ID</th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Concepto / Proveedor</th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Categoría</th>
+              <th class="py-3.5 px-4 whitespace-nowrap text-right">Importe (€)</th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Vencimiento</th>
+              <th class="py-3.5 px-4 whitespace-nowrap text-center">Días restantes</th>
+              <th class="py-3.5 px-4 whitespace-nowrap">Estado (Editable)</th>
+              <th class="py-3.5 px-4">Notas</th>
+            </tr>
+          </thead>
+          <tbody id="documentsTableBody" class="divide-y divide-slate-100 text-sm"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="hidden py-12 px-4 text-center">
+        <h3 class="text-sm font-medium text-slate-700">No se encontraron documentos</h3>
+        <p class="text-xs text-slate-500 mt-1">Prueba a cambiar los filtros o el término de búsqueda.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mt-auto py-6 border-t border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p class="font-medium text-slate-600">Stepo Gestión · Orden documental y secretaría virtual con criterio humano</p>
+      <p>Maqueta interactiva de demostración · Datos ficticios</p>
+    </div>
+  </footer>
+
+  <div id="addDocModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-lg overflow-hidden modal-animate">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+        <h3 class="text-base font-semibold text-slate-900">Añadir nuevo documento (Demo)</h3>
+        <button id="closeModalBtn" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="newDocForm" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label for="docConcept" class="block text-xs font-semibold text-slate-700 mb-1">Concepto / Proveedor *</label>
+            <input type="text" id="docConcept" required placeholder="Ej: Seguro Multirriesgo 2027" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+          </div>
+          <div>
+            <label for="docCategory" class="block text-xs font-semibold text-slate-700 mb-1">Categoría *</label>
+            <select id="docCategory" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+              <option value="Factura recibida">Factura recibida</option>
+              <option value="Factura emitida">Factura emitida</option>
+              <option value="Contrato">Contrato</option>
+              <option value="Subvención/Trámite">Subvención/Trámite</option>
+              <option value="Nómina/RRHH">Nómina/RRHH</option>
+            </select>
+          </div>
+          <div>
+            <label for="docAmount" class="block text-xs font-semibold text-slate-700 mb-1">Importe (€)</label>
+            <input type="number" id="docAmount" step="0.01" min="0" value="0.00" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+          </div>
+          <div>
+            <label for="docDueDate" class="block text-xs font-semibold text-slate-700 mb-1">Fecha de vencimiento *</label>
+            <input type="date" id="docDueDate" required value="2027-01-08" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+          </div>
+          <div>
+            <label for="docStatus" class="block text-xs font-semibold text-slate-700 mb-1">Estado inicial</label>
+            <select id="docStatus" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm bg-white">
+              <option value="Pendiente">Pendiente</option>
+              <option value="En revisión">En revisión</option>
+              <option value="Requiere atención">Requiere atención</option>
+              <option value="Listo / Archivado">Listo / Archivado</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="docNotes" class="block text-xs font-semibold text-slate-700 mb-1">Notas / Observaciones</label>
+            <input type="text" id="docNotes" placeholder="Ej: Revisar condiciones de renovación" class="w-full px-3 py-2 border border-slate-200 rounded-xl text-sm">
+          </div>
+        </div>
+        <div class="pt-3 flex items-center justify-end gap-3 border-t border-slate-100">
+          <button type="button" id="cancelModalBtn" class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-5 py-2 text-sm font-medium bg-stepo hover:bg-stepo-dark text-white rounded-xl cursor-pointer">Guardar documento</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const REF_DATE = new Date('2026-12-28T00:00:00');
+    let documents = [
+      { id: 'DOC-001', category: 'Factura recibida', concept: 'Iberdrola - Luz Noviembre', amount: 120.50, dueDate: '2026-12-30', status: 'Pendiente', notes: 'Revisar cargo' },
+      { id: 'DOC-002', category: 'Contrato', concept: 'Alquiler Oficina 2027', amount: 650.00, dueDate: '2027-01-05', status: 'Requiere atención', notes: 'Falta firma del arrendador' },
+      { id: 'DOC-003', category: 'Factura emitida', concept: 'Cliente Alpha - Consultoría', amount: 980.00, dueDate: '2027-01-20', status: 'Listo / Archivado', notes: 'Enviada y archivada' },
+      { id: 'DOC-004', category: 'Subvención/Trámite', concept: 'Ayuda Digitalización Pyme', amount: 0.00, dueDate: '2027-01-10', status: 'En revisión', notes: 'Esperando confirmación de registro' },
+      { id: 'DOC-005', category: 'Nómina/RRHH', concept: 'Nómina Diciembre', amount: 1450.00, dueDate: '2027-01-02', status: 'Pendiente', notes: 'Pendiente de validar importe' }
+    ];
+
+    const statusStyles = {
+      'Pendiente': { badge: 'bg-amber-50 text-amber-700 border-amber-200', chart: '#f59e0b' },
+      'En revisión': { badge: 'bg-sky-50 text-sky-700 border-sky-200', chart: '#38bdf8' },
+      'Requiere atención': { badge: 'bg-rose-50 text-rose-700 border-rose-200', chart: '#f43f5e' },
+      'Listo / Archivado': { badge: 'bg-emerald-50 text-emerald-700 border-emerald-200', chart: '#10b981' }
+    };
+
+    let statusChartInstance = null;
+    let categoryChartInstance = null;
+
+    function getDaysRemaining(dueDateStr) {
+      return Math.round((new Date(dueDateStr + 'T00:00:00') - REF_DATE) / 86400000);
+    }
+
+    function formatDateES(dateStr) {
+      if (!dateStr) return '-';
+      const [y, m, d] = dateStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function formatCurrency(val) {
+      return new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR' }).format(val);
+    }
+
+    function getFilteredDocuments() {
+      const cat = document.getElementById('filterCategory').value;
+      const status = document.getElementById('filterStatus').value;
+      const search = document.getElementById('searchInput').value.trim().toLowerCase();
+      return documents.filter(doc =>
+        (cat === 'Todas' || doc.category === cat) &&
+        (status === 'Todos' || doc.status === status) &&
+        (!search || doc.id.toLowerCase().includes(search) || doc.concept.toLowerCase().includes(search) || (doc.notes || '').toLowerCase().includes(search) || doc.category.toLowerCase().includes(search))
+      );
+    }
+
+    function updateKPIs(filtered) {
+      const attention = filtered.filter(d => d.status === 'Requiere atención').length;
+      document.getElementById('kpiTotal').textContent = filtered.length;
+      document.getElementById('kpiPending').textContent = filtered.filter(d => d.status === 'Pendiente' || d.status === 'En revisión').length;
+      document.getElementById('kpiAttention').textContent = attention;
+      document.getElementById('kpiUpcoming').textContent = filtered.filter(d => {
+        const days = getDaysRemaining(d.dueDate);
+        return days >= 0 && days <= 15 && d.status !== 'Listo / Archivado';
+      }).length;
+
+      const attCard = document.getElementById('kpiAttentionCard');
+      const attSub = document.getElementById('kpiAttentionSub');
+      if (attention > 0) {
+        attCard.className = 'bg-rose-50/70 rounded-2xl p-5 shadow-sm border border-rose-200 flex items-start justify-between transition-colors';
+        attSub.textContent = '¡Acción humana necesaria!';
+      } else {
+        attCard.className = 'bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 flex items-start justify-between transition-colors';
+        attSub.textContent = 'Todo bajo control';
+      }
+    }
+
+    function updateTable(filtered) {
+      const tbody = document.getElementById('documentsTableBody');
+      const emptyState = document.getElementById('emptyState');
+      tbody.innerHTML = '';
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      filtered.forEach(doc => {
+        const days = getDaysRemaining(doc.dueDate);
+        let daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-50 text-slate-600">${days} días</span>`;
+        if (doc.status === 'Listo / Archivado') daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-500">Completado</span>`;
+        else if (days < 0) daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-100 text-rose-700">Vencido (${Math.abs(days)}d)</span>`;
+        else if (days <= 5) daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-rose-50 text-rose-600">${days} días</span>`;
+        else if (days <= 15) daysBadge = `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium bg-amber-50 text-amber-700">${days} días</span>`;
+
+        const styleClass = statusStyles[doc.status]?.badge || 'bg-slate-100 text-slate-700';
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-slate-50/70 transition-colors';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 font-mono text-xs font-semibold text-stepo whitespace-nowrap">${doc.id}</td>
+          <td class="py-3.5 px-4 font-medium text-slate-900 min-w-[180px]">${doc.concept}</td>
+          <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${doc.category}</td>
+          <td class="py-3.5 px-4 text-right font-medium text-slate-800 whitespace-nowrap">${formatCurrency(doc.amount)}</td>
+          <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">${formatDateES(doc.dueDate)}</td>
+          <td class="py-3.5 px-4 text-center whitespace-nowrap">${daysBadge}</td>
+          <td class="py-3.5 px-4 whitespace-nowrap">
+            <select onchange="changeDocStatus('${doc.id}', this.value)" class="text-xs font-medium rounded-full px-3 py-1 border cursor-pointer ${styleClass}">
+              ${Object.keys(statusStyles).map(s => `<option value="${s}" ${doc.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </td>
+          <td class="py-3.5 px-4 text-xs text-slate-500 min-w-[160px]">${doc.notes || '-'}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    window.changeDocStatus = function(id, newStatus) {
+      const doc = documents.find(d => d.id === id);
+      if (doc) { doc.status = newStatus; renderDashboard(); }
+    };
+
+    function updateCharts(filtered) {
+      if (typeof Chart === 'undefined') return;
+      const statuses = Object.keys(statusStyles);
+      const statusCounts = statuses.map(s => filtered.filter(d => d.status === s).length);
+      const ctxStatus = document.getElementById('statusChart').getContext('2d');
+      if (statusChartInstance) {
+        statusChartInstance.data.datasets[0].data = statusCounts;
+        statusChartInstance.update();
+      } else {
+        statusChartInstance = new Chart(ctxStatus, {
+          type: 'doughnut',
+          data: { labels: statuses, datasets: [{ data: statusCounts, backgroundColor: statuses.map(s => statusStyles[s].chart), borderWidth: 2, borderColor: '#ffffff' }] },
+          options: { responsive: true, maintainAspectRatio: false, cutout: '66%', plugins: { legend: { position: 'bottom' } } }
+        });
+      }
+
+      const categories = ['Factura recibida', 'Factura emitida', 'Contrato', 'Subvención/Trámite', 'Nómina/RRHH'];
+      const catAmounts = categories.map(cat => filtered.filter(d => d.category === cat).reduce((sum, item) => sum + Number(item.amount || 0), 0));
+      const ctxCat = document.getElementById('categoryChart').getContext('2d');
+      if (categoryChartInstance) {
+        categoryChartInstance.data.datasets[0].data = catAmounts;
+        categoryChartInstance.update();
+      } else {
+        categoryChartInstance = new Chart(ctxCat, {
+          type: 'bar',
+          data: { labels: categories, datasets: [{ label: 'Importe (€)', data: catAmounts, backgroundColor: '#37618e', borderRadius: 8 }] },
+          options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+        });
+      }
+    }
+
+    function renderDashboard() {
+      const filtered = getFilteredDocuments();
+      updateKPIs(filtered);
+      updateTable(filtered);
+      updateCharts(filtered);
+    }
+
+    document.getElementById('filterCategory').addEventListener('change', renderDashboard);
+    document.getElementById('filterStatus').addEventListener('change', renderDashboard);
+    document.getElementById('searchInput').addEventListener('input', renderDashboard);
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      document.getElementById('filterCategory').value = 'Todas';
+      document.getElementById('filterStatus').value = 'Todos';
+      document.getElementById('searchInput').value = '';
+      renderDashboard();
+    });
+
+    const modal = document.getElementById('addDocModal');
+    document.getElementById('openModalBtn').addEventListener('click', () => modal.classList.remove('hidden'));
+    document.getElementById('closeModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+    document.getElementById('cancelModalBtn').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.add('hidden'); });
+
+    document.getElementById('newDocForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      documents.unshift({
+        id: `DOC-${String(documents.length + 1).padStart(3, '0')}`,
+        category: document.getElementById('docCategory').value,
+        concept: document.getElementById('docConcept').value.trim(),
+        amount: parseFloat(document.getElementById('docAmount').value) || 0,
+        dueDate: document.getElementById('docDueDate').value,
+        status: document.getElementById('docStatus').value,
+        notes: document.getElementById('docNotes').value.trim()
+      });
+      e.target.reset();
+      document.getElementById('docAmount').value = '0.00';
+      document.getElementById('docDueDate').value = '2027-01-08';
+      modal.classList.add('hidden');
+      renderDashboard();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      try { if (window.lucide) lucide.createIcons(); } catch (e) {}
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
